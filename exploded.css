@@ -1,0 +1,98 @@
+/* The existing study keeps its own canvas, camera, controls and fallback. */
+.viewer .separate {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  background:var(--ink); color:white; font:500 14px/1 var(--sans);
+  min-height:46px; border-radius:28px; padding:0 16px; white-space:nowrap
+}
+.viewer .separate[hidden],.viewer:not(.ready) .separate { display:none }
+.viewer .separate:hover { background:var(--accent) }
+.viewer .separate svg { width:19px; color:#91e1ff }
+.viewer .tools { flex-wrap:wrap; justify-content:center }
+@media (min-width:781px) and (max-width:1170px), (max-width:555px) {
+  .stage .viewer .separate { width:44px; padding:0 }
+  .stage .viewer .separate span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
+  .stage .viewer .tools { gap:6px }
+  .stage .viewer .tools .icon { width:34px }
+  .stage .tools label { font-size:12px; padding:0 9px; gap:6px }
+}
+@media (max-width:350px) {
+  .stage .viewer .tools .icon { width:29px }
+  .stage .viewer .separate { width:37px }
+  .stage .viewer .tools { gap:4px }
+  .stage .tools label { padding:0 5px; gap:4px }
+  .stage .tools label span { width:28px; height:16px; padding:2px }
+  .stage .tools label span::before { width:12px; height:12px }
+  .stage .tools input:checked+span::before { transform:translateX(12px) }
+}
+#exploded {
+  --ink:#edf7ff; --body:#c0d2e7; --focus:#9ff6ff; --line:#aceaff30;
+  --cyan:#84eaff; --pad:clamp(18px,3vw,40px);
+  width:min(1140px,96vw); height:min(856px,94dvh); color:var(--ink);
+  background:#09192e; padding:0; border:1px solid #4a6b8e; overflow:auto;
+}
+#exploded[open] { display:grid; grid-template-rows:auto minmax(300px,1fr) auto auto }
+#exploded::backdrop { background:#041227ce }
+.split-header,.split-controls,.split-orbit { display:flex; align-items:center }
+.split-header { justify-content:space-between; padding:15px var(--pad); border-bottom:1px solid var(--line) }
+.split-header h2 { font-size:clamp(22px,2vw,28px); letter-spacing:-.025em }
+.split-header h2::before { content:""; display:inline-block; width:9px; height:9px; background:var(--cyan); box-shadow:0 0 15px #63d4ff; border-radius:50%; margin:0 15px 4px 0 }
+#exploded .icon { border:1px solid var(--line) }
+#exploded .icon:hover,.group-list button:hover { background:#193657; color:var(--cyan) }
+.split-body { display:grid; grid-template-columns:minmax(0,1fr) clamp(220px,23vw,290px) }
+.split-stage {
+  position:relative; isolation:isolate; overflow:hidden;
+  background:radial-gradient(ellipse,#204673 0%,#132d50 44%,#0b1d36 83%)
+}
+.split-stage::before { content:""; position:absolute; inset:0; background:radial-gradient(#83cfff36 1px,transparent 1.1px) center/22px 22px; mask-image:radial-gradient(ellipse,black,transparent 95%) }
+.split-stage canvas { display:block; cursor:grab; touch-action:none }
+.split-stage canvas:active { cursor:grabbing }
+.split-stage .guides { position:absolute; width:100%; height:100%; inset:0; pointer-events:none; stroke-width:1.1; stroke:var(--cyan); stroke-dasharray:2 5; opacity:.7 }
+.split-stage .marker {
+  position:absolute; transform:translate(-50%,-50%); border-radius:50%; pointer-events:none;
+  display:grid; place-items:center; width:26px; height:26px;
+  font:500 11px var(--mono); color:var(--cyan); border:1px solid #71cfffa1; background:#092645e6
+}
+.split-stage .lit { background:var(--cyan); color:#081d36; box-shadow:0 0 15px #64d5ff88 }
+.split-index { padding:20px clamp(14px,2vw,30px); border-left:1px solid var(--line); display:flex; flex-direction:column; justify-content:center; overflow:auto }
+.split-index h3,.split-controls label { color:#94b8db; font:500 12px/1.35 var(--mono); text-transform:uppercase; letter-spacing:.08em }
+.split-index h3 { margin-bottom:14px }
+.group-list { display:grid; gap:3px }
+.group-list button { border-radius:9px; text-align:left; display:flex; gap:13px; align-items:center; min-height:clamp(36px,5.2vh,48px); font-size:15px; padding:0 9px }
+.group-list button span { color:var(--cyan); font:12px var(--mono) }
+.group-list button[aria-pressed=true] { color:white; background:#154679; box-shadow:inset 3px 0 0 var(--cyan) }
+.split-controls { padding:18px var(--pad); gap:20px; border-top:1px solid var(--line) }
+#split-toggle { background:var(--cyan); color:#062343; border-radius:24px; height:44px; min-width:134px; font-size:15px; font-weight:600 }
+#split-toggle:hover { background:white }
+#spread { min-width:55px; width:100%; flex:1; height:36px; accent-color:var(--cyan); margin:0 }
+.split-orbit { gap:7px }
+#split-note { font-size:14px; line-height:1.45; padding:0 var(--pad) 22px }
+@media(max-width:740px) {
+  #exploded { --pad:15px; height:96dvh }
+  #exploded[open] { grid-template-rows:auto minmax(430px,1fr) auto auto }
+  .split-header { padding-block:9px }
+  .split-body { grid-template-columns:1fr; grid-template-rows:minmax(238px,1fr) auto }
+  .split-index { padding:10px 12px; border-top:1px solid var(--line); border-left:0 }
+  .split-index h3 { font-size:10px; margin-bottom:6px }
+  .group-list { grid-template-columns:1fr 1fr; gap:2px }
+  .group-list button { font-size:13px; padding:0 5px; gap:7px; min-height:32px }
+  .group-list button span { font-size:11px }
+  .split-controls { display:grid; grid-template-columns:auto 1fr; gap:4px 14px; padding-block:9px }
+  .split-controls label { font-size:11px; grid-row:1 }
+  #spread { grid-row:1 }
+  #split-toggle { min-width:110px; font-size:13px }
+  .split-orbit { justify-self:end }
+  #split-note { font-size:12px; padding-bottom:14px }
+  .split-stage .marker { width:21px; height:21px; font-size:10px }
+}
+@media(max-height:620px) and (min-width:560px) {
+  #exploded[open] { grid-template-rows:auto minmax(176px,1fr) auto auto }
+  .split-body { grid-template-columns:minmax(0,1fr) 174px; grid-template-rows:1fr; min-height:0 }
+  .split-index { padding:8px; justify-content:flex-start; min-height:0 }
+  .split-index h3 { font-size:10px; margin-bottom:5px }
+  .group-list { grid-template-columns:1fr }
+  .group-list button { font-size:12px; min-height:28px }
+  .split-header,.split-controls { padding:6px 15px }
+  .split-controls { display:flex; gap:10px }
+  #split-note { font-size:12px; padding-bottom:7px }
+  #exploded .icon,#split-toggle { height:35px }
+}
