@@ -3,7 +3,7 @@ const links = document.querySelector('#links');
 const anchors = [...links.querySelectorAll('a')];
 const sections = [...document.querySelectorAll('main > section[id]')];
 const readingLine = document.querySelector('.reading-line');
-const shortcut = document.querySelector('.split-shortcut');
+const shortcut = document.querySelector('.model-shortcut, .split-shortcut');
 const compact = matchMedia('(max-width:980px)');
 
 // Old one-page links might be shared or bookmarked. Keep them working on
@@ -64,7 +64,7 @@ function markSection() {
   const current = target || (travel <= 0 ? sections[0] : atEnd ? sections.at(-1) :
     sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .35).pop() || sections[0]);
   for (const link of anchors) {
-    if (link.hash === '#' + current.id) link.setAttribute('aria-current', current === sections[0] ? 'page' : 'location');
+    if (link.hash === '#' + (current.id === 'development' ? 'technology' : current.id)) link.setAttribute('aria-current', current === sections[0] ? 'page' : 'location');
     else link.removeAttribute('aria-current');
   }
 }
@@ -73,38 +73,3 @@ addEventListener('scroll', markSection, {passive:true});
 addEventListener('resize', markSection);
 addEventListener('hashchange', markSection);
 if ('ResizeObserver' in window) new ResizeObserver(markSection).observe(document.body);
-
-// Use the existing viewer controls for every preset. Without WebGL, product
-// links lead to the labeled still and the four close-ups remain on the page.
-const study = document.querySelector('#study');
-const expandedStudy = document.querySelector('dialog');
-document.querySelectorAll('a[data-expand]').forEach(link => {
-  // Explicitly preserve the return target in browsers that don't focus clicked links.
-  link.addEventListener('click', () => {
-    if (study?.classList.contains('ready')) link.focus({preventScroll:true});
-  }, {capture:true});
-
-  link.addEventListener('click', () => {
-    if (!expandedStudy?.open || !link.dataset.part) return;
-    const reset = study.querySelector('#reset');
-    const eeg = study.querySelector('#eeg');
-    const shells = study.querySelector('#covers');
-    const wasLinked = eeg.checked;
-    const wasCovered = shells.getAttribute('aria-pressed') === 'true';
-    function layers(linked,covered) {
-      if (eeg.checked !== linked) eeg.click();
-      if ((shells.getAttribute('aria-pressed') === 'true') !== covered) shells.click();
-    }
-    // Product links show the same unadorned study as their thumbnail.
-    reset.click();
-    layers(link.dataset.part === 'eeg',false);
-    if (link.dataset.part !== 'assembly') {
-      study.querySelector('[data-focus="' + link.dataset.part + '"]').click();
-    }
-    expandedStudy.addEventListener('close', () => {
-      if (!study.classList.contains('ready')) return;
-      reset.click();
-      layers(wasLinked,wasCovered);
-    }, {once:true});
-  });
-});

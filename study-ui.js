@@ -1,15 +1,41 @@
+// Only build the meshes when a visible canvas needs them. Both renderers
+// upload the same typed data to their own contexts without editing it.
+const studyGeometry = (() => {
+  let cache;
+  return () => {
+    if (!cache) {
+      const original = buildStudy();
+      const proposal = buildConcept(original);
+      for (const mesh of [...original, ...proposal]) {
+        mesh.vertices = new Float32Array(mesh.vertices);
+        mesh.indices = new Uint32Array(mesh.indices);
+      }
+      cache = {original, proposal};
+    }
+    return cache;
+  };
+})();
+
 // Static HTML provides the still and accessible text on the homepage.
 // All three pages share one set of viewer controls, with no fetch or build.
 (() => {
   const host = document.querySelector('[data-study-host]');
   if (host) {
     host.innerHTML = `
-      <figure id="study" class="viewer" aria-label="Proposed EEG link and exterior covers">
+      <figure id="study" class="viewer" aria-label="Early mechanical assembly">
         <div class="scene"></div>
-        <figcaption id="omissions"><span class="hint">Drag or use arrow keys to rotate · + / − to zoom · Home to reset<br></span><span class="description">Proposed EEG → hardware signal · Concept covers · Integration unverified</span></figcaption>
+        <figcaption id="omissions"><span class="description">Early mechanical study · EEG and covers are proposed</span></figcaption>
       </figure>`;
   }
   const viewer = document.getElementById('study');
+  viewer.insertAdjacentHTML('afterbegin', `
+    <div class="study-modes" role="group" aria-label="Model presentation">
+      <button type="button" data-version="prototype" aria-pressed="true">Prototype</button>
+      <button type="button" data-version="concept" aria-pressed="false">Concept</button>
+      <button type="button" class="separate" aria-label="Exploded view" aria-haspopup="dialog" aria-controls="exploded" hidden>
+        <svg aria-hidden="true"><use href="#layers"/></svg>Exploded
+      </button>
+    </div>`);
   viewer.querySelector('.scene').insertAdjacentHTML('beforeend', `
     <canvas role="img" aria-label="Early arm support study" aria-describedby="help omissions"></canvas>
     <button class="callout headband" data-point="15.6,55,4" data-focus="eeg" aria-label="Inspect separate EEG harness">EEG harness</button>
@@ -19,15 +45,31 @@
     <button class="return" aria-label="Return to assembly view">← Assembly</button>`);
   viewer.querySelector('figcaption').insertAdjacentHTML('beforebegin', `
     <div class="tools">
-      <button type="button" class="separate" aria-haspopup="dialog" aria-controls="exploded" title="Exploded view" hidden>
-        <svg aria-hidden="true"><use href="#layers"/></svg>
-        <span>Exploded view</span>
-      </button>
-      <label title="Show proposed EEG signal path"><input type="checkbox" id="eeg" checked aria-label="EEG link concept"><span aria-hidden="true"></span>EEG<b class="link-word">link</b></label>
-      <button id="covers" type="button" aria-pressed="true" aria-label="Shells and trim concept" title="Show or hide proposed covers and trim">
+      <div class="view-choices">
+        <div class="part-picker">
+          <button id="parts-button" aria-controls="parts-menu" aria-expanded="false">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 6h2m4 0h12M3 12h2m4 0h12M3 18h2m4 0h12"/></svg>Parts
+          </button>
+          <div id="parts-menu" role="group" aria-label="Part close-ups" hidden>
+            <button data-inspect="housing"><span>01</span> Rear housing</button>
+            <button data-inspect="upper"><span>04</span> Upper-arm brace</button>
+            <button data-inspect="cuff"><span>07</span> Forearm rail</button>
+            <button data-inspect="eeg"><span>EEG</span> Separate harness</button>
+          </div>
+        </div>
+        <div class="angles" role="group" aria-label="Camera angle">
+          <button data-angle="front" aria-pressed="true" title="Restore front angle and labels">Front</button>
+          <button data-angle="side" aria-pressed="false">Side</button>
+          <button data-angle="top" aria-pressed="false">Top</button>
+        </div>
+      </div>
+      <div class="layers" role="group" aria-label="Proposed layers">
+      <label title="Show proposed EEG signal path"><input type="checkbox" id="eeg" aria-label="EEG link concept"><span aria-hidden="true"></span>EEG<b class="link-word">link</b></label>
+      <button id="covers" type="button" aria-pressed="false" aria-label="Shells and trim concept" title="Show or hide proposed covers and trim">
         <span aria-hidden="true"></span>Shells
       </button>
-      <div class="control-set">
+      </div>
+      <div class="control-set" role="group" aria-label="Rotate and reset">
         <button class="icon" data-key="ArrowLeft" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6-6 6 6 6M4 12h12a5 5 0 0 1 5 5"/></svg></button>
         <button class="icon" data-key="ArrowRight" aria-label="Rotate right" title="Rotate right"><svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6-6 6 6 6M4 12h12a5 5 0 0 1 5 5"/></svg></button>
         <button class="icon extra" data-key="-" aria-label="Zoom out" title="Zoom out">−</button>
@@ -37,10 +79,10 @@
       </div>
     </div>`);
   viewer.insertAdjacentHTML('beforeend', `
-    <span id="help" class="sr">Drag or use arrow keys to turn. Plus and minus zoom. Home resets the view. EEG link shows a proposed signal direction. Shells adds concept covers. Switch both off to see the original assembly.</span>
+    <span id="help" class="sr">Drag or use arrow keys to turn. Plus and minus zoom. Home resets. Front restores part labels. Parts opens the close-ups at any angle. Concept adds a proposed EEG signal and covers. Prototype removes both.</span>
     <span role="status" class="sr"></span>`);
   document.body.insertAdjacentHTML('beforeend', `
-    <dialog aria-label="Expanded 3D model"></dialog>
+    <dialog id="expanded" aria-label="Expanded 3D model"></dialog>
     <dialog id="exploded" aria-labelledby="split-heading" aria-describedby="split-note">
       <div class="split-header">
         <h2 id="split-heading">Exploded view</h2>

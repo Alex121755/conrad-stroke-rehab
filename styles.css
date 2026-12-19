@@ -58,9 +58,9 @@ header { position: sticky; top: 0; z-index: 5; background: var(--cream); border-
 #links a { position: relative; padding-block: 11px }
 #links a[aria-current] { color: var(--accent) }
 #links a[aria-current]::after { content: ""; position: absolute; bottom: 1px; left: calc(50% - 3px); width: 6px; height: 6px; border-radius: 50%; background: currentColor }
-.has-study .split-shortcut:not([hidden]) { display:flex; align-items:center; gap:9px; color:var(--paper); background:var(--ink); border-radius:30px; min-height:44px; padding:0 18px; font-size:14px; font-weight:550; white-space:nowrap }
-.has-study .split-shortcut:hover { background:var(--hover) }
-.split-shortcut svg { color:var(--sky); width:18px }
+:is(.model-shortcut, .has-study .split-shortcut:not([hidden])) { display:flex; align-items:center; gap:9px; color:var(--paper); background:var(--ink); border-radius:30px; min-height:44px; padding:0 18px; font-size:14px; font-weight:550; white-space:nowrap }
+:is(.model-shortcut, .has-study .split-shortcut):hover { background:var(--hover) }
+:is(.model-shortcut,.split-shortcut) svg { color:var(--sky); width:18px }
 body:not(.has-study) .split-shortcut { display:none }
 
 /* Cover. The bottom wave is decorative and always has a still underneath. */
@@ -68,17 +68,17 @@ body:not(.has-study) .split-shortcut { display:none }
 .waves,.waves video { position: absolute; width: 100%; bottom: 0; left: 0; pointer-events: none }
 .waves {
   height: min(100%,750px); z-index: -1;
-  background: url('./assets/signal-wave-frame.png') center bottom / 100% 100% no-repeat;
+  background: url('assets/signal-wave-frame.webp') center bottom / 100% 100% no-repeat;
   mask-image: linear-gradient(transparent 13%, black 72%);
 }
 .waves video { height: 100%; object-fit: fill; opacity: 0 }
 .waves video.visible { opacity: 1 }
-.hero-grid { display: grid; grid-template-columns: 47% 53%; position: relative; min-height: clamp(635px,48vw,742px); align-items: center }
-.intro { z-index: 1; padding: 60px 0 118px }
+.hero-grid { display: grid; grid-template-columns: 47% 53%; position: relative; min-height: clamp(656px,50vw,780px); align-items: center }
+.intro { z-index: 1; padding: 58px 0 109px }
 .eyebrow,.chapter-tag { color: var(--accent); font: 600 12px/1.4 var(--mono); text-transform: uppercase; letter-spacing: .105em; gap: 12px }
 .beacon { width: 9px; height: 9px; border-radius: 100%; background: var(--accent); box-shadow: 0 0 0 5px #1a60ff15; margin: 0 3px 0 4px }
 .season { border-left: 1px solid #839ecc; padding-left: 12px }
-.hero h1 { font-weight: 550; font-size: clamp(68px,6.65vw,98px); line-height: 1.03; letter-spacing: -.048em; margin: 30px 0 26px }
+.hero h1 { font-weight: 550; font-size: clamp(64px,6.1vw,91px); line-height: .99; letter-spacing: -.048em; margin: 24px 0 22px }
 em { color: var(--accent); font-family: var(--serif); font-weight: 400; font-style: italic; letter-spacing: -.044em }
 .hero h1 em { font-size: 1.08em }
 .intro p { max-width: 39ch; font-size: clamp(18px,1.45vw,21px); line-height: 1.54; letter-spacing: -.016em }
@@ -90,7 +90,7 @@ em { color: var(--accent); font-family: var(--serif); font-weight: 400; font-sty
 
 /* The drafting arc is behind the live model, independent of WebGL. */
 .stage { position: relative; align-self: stretch; min-width: 0 }
-.orbit { position: absolute; width: 86%; aspect-ratio: 1; top: 42%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side,#d2e5fd99 15%,#e2f3ff85 74%,transparent) }
+.orbit { position: absolute; width: 78%; aspect-ratio: 1; top: 53%; left: 50%; transform: translate(-50%,-50%); pointer-events: none; border-radius: 50%; background: radial-gradient(closest-side,#d2e5fd99 15%,#e2f3ff85 74%,transparent) }
 .orbit::before,.orbit::after { content: ""; position: absolute; border-radius: inherit }
 .orbit::before {
   inset: 1%; border: 1px solid #1d5bbf33;
@@ -104,7 +104,7 @@ em { color: var(--accent); font-family: var(--serif); font-weight: 400; font-sty
 .stage:has(.detail) .orbit { visibility: hidden }
 
 /* Shared viewer anatomy. The native dialog receives the same figure when expanded. */
-.viewer{position:absolute;inset:12px -4% 18px 0;display:flex;align-items:center;flex-direction:column}
+.viewer{position:absolute;display:flex;align-items:center;flex-direction:column}
 .scene{position:relative;width:100%;flex:1;min-height:0}
 canvas,.fallback{position:absolute;inset:0;width:100%;height:100%;object-fit:contain}
 canvas,.ready .fallback,.tools,.callout,.return,.concept,.interactive-text,.has-study .static-text{display:none}
@@ -145,38 +145,37 @@ canvas:focus-visible{outline-offset:-4px;border-radius:16px}
  .callout,.return{font-size:11px;padding:6px 8px;gap:4px}
  .housing .long{display:none}
 }
-.ready .tools{display:flex;gap:10px}
-.control-set,.tools label{background:#ffffffed;border-radius:40px;border:1px solid #d1ddec;box-shadow:0 3px 9px #2b54800a}
-.tools label{height:46px;padding:0 16px;gap:10px;font-size:14px;cursor:pointer;font-weight:500;position:relative}
+.ready .tools{display:flex}
+
+.tools label{cursor:pointer;position:relative}
 .tools input{position:absolute;opacity:0;width:1px;height:1px}
 .tools label span,#covers span{width:34px;height:20px;border-radius:20px;background:var(--body);padding:3px}
 .tools label span:before,#covers span:before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:white}
 .tools input:checked+span,#covers[aria-pressed=true] span{background:var(--accent)}
 .tools input:checked+span:before,#covers[aria-pressed=true] span:before{transform:translateX(14px)}
 .extra{display:none;font-size:22px}
-.viewer figcaption{max-width:96%;font-size:13px;color:var(--body);margin-top:10px;text-align:center}
+
 dialog{position:fixed;width:95vw;height:94dvh;max-width:1500px;border:0;border-radius:20px;color:var(--ink)}
 dialog::backdrop{background:#071731a6}
-dialog .viewer{inset:16px}
+
 dialog .extra{display:flex}
 dialog canvas{touch-action:none}
 dialog #expand svg{display:none}
 dialog #expand:after{content:"×";font-size:26px}
 body:has(dialog[open]){overflow:hidden}
-.viewer { inset: 20px -3% 34px 0 }
+.viewer { inset: 35px -3% 28px 0 }
 .housing>span:first-letter { text-transform: uppercase }
 .callout,.return { font-weight: 500; color: #163668; border-radius: 9px; box-shadow: 0 3px 9px #16396809,0 0 0 1px #19407428 }
 .callout::before { background: #2455ad99 }
 .callout:hover,.return:hover { box-shadow: 0 0 0 1px var(--accent) }
-.tools label,.control-set { border-color: #223e6e33; background: #fffffff5 }
-.tools label { padding-inline: 15px }
-.viewer figcaption { text-wrap: balance; color: #183756; margin-top: 11px; background: #fffefaed; padding: 4px 12px; border-radius: 12px; font-size: 13px }
-.hint { display: none }
+
+.viewer figcaption { order:-1; max-width:100%; text-align:center; color:#243f5f; text-wrap:balance; font-size:13px; line-height:1.4; padding:8px 4px 0 }
+
 dialog { background: radial-gradient(ellipse at center,#edf6ff 10%,var(--cream)); isolation: isolate }
-dialog .hint { display: inline }
+
 dialog .viewer { inset: 16px }
 dialog #expand { color: var(--accent) }
-dialog figcaption { font-size: 14px }
+
 
 /* Section hierarchy */
 .chapter { padding-block: clamp(70px,6.3vw,102px) }
@@ -269,7 +268,9 @@ body:not(.has-study) .index-key span { display:none }
 /* The signal direction is a proposal. Stimulation has its own disclosure. */
 .tech { background:var(--midnight); color:white; --ink:#fafdff; --accent:var(--sky); --body:#d1e1f1; --focus:#a0f4ff; --line:#ffffff38 }
 .tech-heading { align-items:center }
-.tech-heading p { width:39%; max-width:45ch }
+.tech-heading>div { width:40%; max-width:48ch }
+.tech-heading p { width:auto }
+.tech-heading a { color:var(--sky); margin-top:6px }
 .signal-path { margin:40px auto 30px; display:grid; align-items:center; grid-template-columns:1fr 1.6fr 1fr; width:79% }
 .signal-path>div:not(.flow) {
   aspect-ratio:1; border-radius:50%; position:relative; display:grid; place-items:center;
@@ -351,10 +352,34 @@ details p { padding:0 24px 18px 0 }
 .people h3 { margin-bottom: 7px }
 .people p { margin: 0 }
 #vision { background: linear-gradient(110deg,var(--cream),#e6f5ff); text-align: center; isolation: isolate; position: relative }
-#vision::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("./assets/signal-wave-frame.png") center bottom / 100% 96% no-repeat; mask-image: linear-gradient(transparent 60%,#0005); mix-blend-mode: multiply }
+#vision::before { content: ""; position: absolute; inset: 0; z-index: -1; background: url("assets/signal-wave-frame.webp") center bottom / 100% 96% no-repeat; mask-image: linear-gradient(transparent 60%,#0005); mix-blend-mode: multiply }
 #vision .chapter-tag { justify-content: center }
 #vision h2 { font-size: clamp(50px,6vw,88px) }
 #vision p { margin-inline: auto; max-width: 52ch }
+.question-link,.progress-link { color:var(--accent); margin-top:14px }
+.progress-link { margin-inline:auto }
+.rental-intro { max-width:63ch }
+#development h2 { font-size:clamp(36px,4.2vw,64px) }
+.milestones { display:grid; grid-template-columns:repeat(3,1fr); margin-top:44px }
+.milestones article { padding-right:12%; position:relative }
+.milestones article:last-child { padding-right:0 }
+.milestones article:not(:last-child)::before { content:""; position:absolute; top:9px; left:0; width:100%; border-top:1px dashed #8eaace }
+.phase { color:var(--accent); font:600 12px/1.5 var(--mono); letter-spacing:.06em; text-transform:uppercase; display:flex; align-items:center; gap:12px; background:var(--paper); width:fit-content; padding-right:16px; position:relative }
+.phase::before { content:""; width:11px; height:11px; background:currentColor; border:2px solid var(--accent); border-radius:50%; box-sizing:border-box }
+.milestones article:nth-child(2) .phase::before { background:linear-gradient(90deg,currentColor 50%,transparent 50%) }
+.milestones article:last-child .phase::before { background:none }
+.milestones h3 { margin-top:23px }
+.milestones p { font-size:16px }
+.milestones a { color:var(--accent); margin-top:10px }
+@media(max-width:860px){
+  .milestones { grid-template-columns:1fr; gap:0; margin-top:32px }
+  .milestones article { padding:0 0 26px 28px }
+  .milestones article:last-child { padding-bottom:0 }
+  .milestones article:not(:last-child)::before { border:0; border-left:1px dashed #8eaace; height:100%; width:0; left:5px }
+  .phase { margin-left:-28px; gap:17px }
+  .milestones h3 { margin-top:12px }
+  .milestones a { margin-top:1px }
+}
 #vision dl { padding-top: 32px; border-top: 1px solid #b9cddd }
 #vision dt { font-weight: 550; font-size: 19px }
 #vision dd { font-size: 15px }
@@ -383,19 +408,19 @@ footer svg { transform: rotate(-90deg) }
   .menu:not([hidden])+#links { display: none; position: absolute; top: 100%; left: 0; right: 0; background: var(--cream); padding: 10px 5% 24px; box-shadow: 0 16px 20px #14284914 }
   .menu:not([hidden])+#links.open { display: grid; gap: 2px; justify-content: stretch; max-height: calc(100dvh - var(--head)); overflow: auto }
   .menu:not([hidden]) { flex:none }
-  .has-study .split-shortcut:not([hidden]) { margin-left:auto }
+  :is(.model-shortcut, .has-study .split-shortcut:not([hidden])) { margin-left:auto }
   .menu:not([hidden])+#links a[aria-current]::after { left:auto; right:12px; bottom:calc(50% - 3px) }
   header:has(.menu[hidden]) { position: relative }
   .bar:has(.menu[hidden]) { flex-direction: column; padding-block: 12px }
   #links { flex-wrap: wrap; gap: 0 16px }
-  .hero-grid { min-height: 544px; grid-template-columns: 48% 52% }
+  .hero-grid { min-height: 572px; grid-template-columns: 48% 52% }
   .hero h1 { font-size: 7.1vw }
   .actions { gap: 14px; font-size: 14px }
   .actions .pill { font-size: 14px; padding-inline: 17px; min-height: 48px; gap: 8px }
   .actions .text-link { gap: 5px }
   .intro p { font-size: 17px }
   .intro { padding-block: 54px 108px }
-  .tools label { padding-inline: 10px; gap: 7px; font-size: 13px }
+
   .question { gap: 3% }
   .questions>div { flex-direction:column; align-items:flex-start; gap:10px }
   .questions dd { font-size:16px }
@@ -416,14 +441,14 @@ footer svg { transform: rotate(-90deg) }
   .waves video { object-fit: cover; object-position: center bottom }
   .intro { padding: 44px 0 0 }
   .eyebrow,.chapter-tag { font-size: 11px; gap: 10px }
-  .hero h1 { font-size: clamp(44px,11.9vw,78px); margin: 18px 0 }
+  .hero h1 { font-size: clamp(40px,10.8vw,66px); margin: 16px 0 }
   .intro p { max-width: 46ch }
   .actions { margin-top: 24px; gap: clamp(18px,5.3vw,32px) }
-  .stage { height: clamp(404px,97vw,555px) }
+  .stage { height: clamp(487px,105vw,628px); margin-top: 24px }
   .viewer { inset: 6px -4% 0 }
-  .orbit { width: min(82%,430px); left: 50%; top: 40% }
-  .tools { flex-wrap: wrap; justify-content: center }
-  .wave-switch { top: 33px; bottom: auto; left: auto; right: 0; z-index: 2; font-size: 12px; min-height: 36px }
+  .orbit { width: min(82%,430px); left: 50%; top: 49% }
+
+  .wave-switch { top: 23px; bottom: auto; left: auto; right: 0; z-index: 2; font-size: 12px; min-height: 36px }
 
   .chapter { padding-block: 52px }
   .chapter-tag { margin-bottom: 18px }
@@ -437,7 +462,7 @@ footer svg { transform: rotate(-90deg) }
   .questions svg { width:30px; height:30px }
   .slots { grid-template-columns:1fr; padding-top:18px; gap:6px }
   .product-heading,.tech-heading { flex-direction:column; align-items:start; gap:16px }
-  .product-heading p,.tech-heading p { width:100%; max-width:56ch }
+  .product-heading p,.tech-heading>div { width:100%; max-width:56ch }
   .product-heading br { display:none }
   .assembly,.access { grid-template-columns:1fr; gap:24px; margin-top:26px }
   .plate { width:min(100%,490px); justify-self:center }
@@ -472,22 +497,22 @@ footer svg { transform: rotate(-90deg) }
 @media (max-width:520px) {
   .wave-switch { width: 38px; height: 38px; padding: 0; justify-content: center }
   .wave-switch span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%) }
-  .intro { padding-top: 43px }
-  .hero h1 { font-size: clamp(44px,12.9vw,66px); margin-top: 23px }
+  .intro { padding-top: 32px }
+  .hero h1 { font-size: clamp(39px,11.7vw,58px); margin-top: 17px }
 }
 @media (max-width:480px) {
   .wordmark { font-size:19px; gap:6px }
   .wordmark svg { width:34px }
   .bar { width:93%; gap:5px }
-  .has-study .split-shortcut:not([hidden]) { font-size:12px; padding-inline:12px; min-height:40px; gap:6px }
-  .split-shortcut svg { width:16px }
-  .tools label { padding-inline:9px }
+  :is(.model-shortcut, .has-study .split-shortcut:not([hidden])) { font-size:12px; padding-inline:12px; min-height:40px; gap:6px }
+  :is(.model-shortcut,.split-shortcut) svg { width:16px }
+
   .intro p { font-size:16px }
   .actions .pill { padding:0 14px; gap:7px }
   .pill svg { width:18px }
-  .viewer figcaption { font-size:12px; line-height:1.35; max-width:94% }
+  .viewer figcaption { font-size:12px }
   dialog .viewer { inset:8px }
-  dialog figcaption { font-size:12px }
+
   .questions { gap:22px }
   .questions dd { font-size:15px }
   .questions dt { font-size:17px; gap:6px }
@@ -508,8 +533,8 @@ footer svg { transform: rotate(-90deg) }
 @media (max-width:365px) {
   .wordmark { font-size:17px }
   .wordmark svg { width:30px }
-  .has-study .split-shortcut:not([hidden]) { padding-inline:10px }
-  .split-shortcut svg { display:none }
+  :is(.model-shortcut, .has-study .split-shortcut:not([hidden])) { padding-inline:10px }
+  :is(.model-shortcut,.split-shortcut) svg { display:none }
   .plate figcaption { padding:9px; font-size:10px }
   .parts [id] { grid-template-columns:20% 1fr }
   .parts h2 { font-size:17px }
@@ -518,8 +543,8 @@ footer svg { transform: rotate(-90deg) }
   .questions dd { max-width:none }
   .flow span { font-size:10px; line-height:1.25 }
 
-  .tools label { font-size: 12px }
-  .ready .tools { gap: 5px }
+
+
   .actions { gap: 12px; font-size: 13px }
   .actions .pill { font-size: 13px; padding: 0 12px }
   .eyebrow { font-size: 10px; gap: 7px }
@@ -528,13 +553,22 @@ footer svg { transform: rotate(-90deg) }
   .portrait { margin: 0 }
 }
 @media (max-height:520px) {
-  dialog .hint { display: none }
+
   dialog .viewer { inset: 4px }
 }
 @media (prefers-reduced-motion:no-preference) {
   html { scroll-behavior: smooth }
-  .pill,.split-shortcut,.pin,#covers span::before,.tools label span::before,.parts img,.text-link { transition: background-color .16s,transform .16s,border-color .16s,color .16s }
+  .pill,.split-shortcut,.model-shortcut,.pin,#covers span::before,.tools label span::before,.parts img,.text-link { transition: background-color .16s,transform .16s,border-color .16s,color .16s }
 }
 @media (prefers-reduced-motion:reduce) {
   .waves video,.wave-switch { display: none }
+}
+
+
+/* A short entrance also works between file URLs. Keep the masthead stable. */
+@media (prefers-reduced-motion:no-preference) {
+  main { animation:page-in .26s ease-out }
+  @keyframes page-in { from { opacity:.7; transform:translateY(6px) } }
+  .pathways svg,.next-page svg,.actions svg:not(.down) { transition:transform .17s ease-out }
+  .pathways a:is(:hover,:focus-visible) svg,.next-page a:is(:hover,:focus-visible) svg,.actions .primary:hover svg { transform:translateX(4px) }
 }

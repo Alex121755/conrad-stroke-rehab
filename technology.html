@@ -65,11 +65,14 @@
         <div class="chapter-tag"><span aria-hidden="true">03</span> Technology</div>
         <div class="tech-heading">
           <h1>From EEG to <em>arm support</em></h1>
-          <p>This connection is proposed. The team has yet to demonstrate it, and its effect on recovery is unknown.</p>
+          <div>
+            <p>We’re exploring whether the intention to reach could guide mechanical support. The EEG connection has yet to be demonstrated. Its effect on recovery is unknown.</p>
+            <a class="text-link" href="#development">Development &amp; validation <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+          </div>
         </div>
         <!-- Direction only. This diagram doesn't specify the hardware interface or NMES timing. -->
         <div class="signal-path" aria-hidden="true">
-          <div><img src="details/eeg.png" width="1080" height="800" alt=""></div>
+          <div><img src="details/eeg.webp" width="1080" height="800" alt=""></div>
           <div class="flow">
             <span>Proposed signal</span>
             <svg viewBox="0 0 480 80" preserveAspectRatio="none">
@@ -78,7 +81,7 @@
               <path d="M0 40C132 40 135 74 217 64S330 12 402 28Q440 40 480 40"/>
             </svg>
           </div>
-          <div><img src="details/housing.png" width="1080" height="800" alt=""></div>
+          <div><img src="details/housing.webp" width="1080" height="800" alt=""></div>
         </div>
         <div class="connection">
           <div>
@@ -88,14 +91,14 @@
           </div>
           <div>
             <h2>Mechanical support</h2>
-            <p>The proposed system would send a signal from the EEG recording to the mechanical support to help the person move their arm. Muscle activity would not trigger the support. The interface and transmission method are unconfirmed.</p>
+            <p>A signal from the EEG recording would go to the mechanical device to assist arm movement. Muscle activity would not trigger support. How the signal travels and how the device responds remain open questions.</p>
             <a class="text-link interactive-text" href="index.html#study" data-expand data-part="housing">Inspect rear housing <svg aria-hidden="true"><use href="#launch"/></svg></a>
           </div>
         </div>
         <div class="principles">
           <h2>Technical principles</h2>
           <div class="rows">
-            <details>
+            <details open>
               <summary>Passive support</summary>
               <p>A spring, alone or paired with a pulley, could offset some arm weight during a reach. The internal mechanism is outside the scope of the model.</p>
             </details>
@@ -112,8 +115,31 @@
         <!-- Two future benefit images. Keep benefit statements conditional until verified. -->
         <div class="slots">
           <p><svg aria-hidden="true"><use href="#photo"/></svg><span>How the arm could be supported <small>Image placeholder</small></span></p>
-          <p><svg aria-hidden="true"><use href="#photo"/></svg><span>How assistance could be timed <small>Image placeholder</small></span></p>
+          <p><svg aria-hidden="true"><use href="#photo"/></svg><span>How a reach could be guided <small>Image placeholder</small></span></p>
         </div>
+      </div>
+    </section>
+    <section id="development" class="wrap chapter" aria-labelledby="development-title">
+      <div class="chapter-tag">Development &amp; validation</div>
+      <h2 id="development-title">What we can <em>show today</em></h2>
+      <div class="milestones">
+        <article>
+          <div class="phase">Early prototype</div>
+          <h3>Mechanical assembly</h3>
+          <p>Photos and footage show the chair mount, arm brace and forearm rail. The EEG harness was filmed separately. The images alone cannot establish performance.</p>
+          <a class="text-link" data-expand data-part="assembly" href="product.html">View the assembly <svg aria-hidden="true"><use href="#launch"/></svg></a>
+        </article>
+        <article>
+          <div class="phase">Proposed design</div>
+          <h3>EEG link and covers</h3>
+          <p>The dashed arrow illustrates a possible signal direction. The outer covers, cable guide and rail bumper are design proposals. Their fit has yet to be checked.</p>
+          <a class="text-link" data-expand data-part="concept" href="#technology">Inspect the concept <svg aria-hidden="true"><use href="#launch"/></svg></a>
+        </article>
+        <article>
+          <div class="phase">Next tests</div>
+          <h3>Weight and response</h3>
+          <p>How much arm weight does the support carry in different positions? Could the device receive an EEG-derived signal and respond as intended? Both questions need testing.</p>
+        </article>
       </div>
     </section>
     <div class="next-page">

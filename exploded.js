@@ -27,13 +27,37 @@
   let render, canvas, spread = 0, selected = -1, yaw = 0, pitch = 0;
   let frame = 0, target = 0, drag;
   const list = panel.querySelector('.group-list');
+  const note = panel.querySelector('#split-note');
+  panel.querySelector('.split-header').after(note);
+  list.setAttribute('role','group');
+  list.setAttribute('aria-label','Highlight a group');
+  // Fixed camera angles avoid dragging and remain aligned as the parts move.
+  // Reset and Home return to the original animated perspective.
+  const presets = document.createElement('div');
+  presets.className='split-presets';
+  presets.setAttribute('role','group');
+  presets.setAttribute('aria-label','Camera views');
+  panel.querySelector('.split-orbit').before(presets);
+  const angles = {Front:[0,0], Side:[Math.PI/2,0], Top:[0,Math.PI/2]};
+  let fixedCamera=false;
+  for (const [label,angle] of Object.entries(angles)) {
+    const button = document.createElement('button');
+    button.type='button';
+    button.dataset.view=label;
+    button.textContent=label;
+    button.onclick=()=>{
+      fixedCamera=true;
+      [yaw,pitch]=angle;
+      refresh();
+    };
+    presets.append(button);
+  }
 
   function prepare() {
     // Reuse positions, normals and material values without rebuilding geometry by hand.
-    const meshes = buildStudy();
-    const proposal = buildConcept(meshes);
-    const harness = meshes.length, arrow = harness+1;
-    meshes.push(...proposal);
+    const {original,proposal}=studyGeometry();
+    const harness = original.length, arrow = harness+1;
+    const meshes = original.concat(proposal);
     for (const id of [1,2]) {
       const ranges = groups.filter(g => g.mesh === id).sort((a,b) => a.start-b.start);
       let count = 0;
@@ -120,8 +144,8 @@
         gl.bindBuffer(type,gl.createBuffer());
         gl.bufferData(type,data,gl.STATIC_DRAW);
       }
-      upload(gl.ARRAY_BUFFER,new Float32Array(vertices));
-      upload(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(indices));
+      upload(gl.ARRAY_BUFFER,vertices);
+      upload(gl.ELEMENT_ARRAY_BUFFER,indices);
       for (const [loc,count,offset] of [[0,3,0],[1,3,12],[2,4,24]]) {
         gl.enableVertexAttribArray(loc);
         gl.vertexAttribPointer(loc,count,gl.FLOAT,false,40,offset);
@@ -187,7 +211,8 @@
       gl.clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT);
       const phase=ease(spread);
       const arc=Math.sin(Math.PI*phase);
-      const x=yaw+.105+.083*phase+.17*arc, y=pitch+.13+.08*phase+.09*arc;
+      const x=fixedCamera ? yaw : yaw+.105+.083*phase+.17*arc;
+      const y=fixedCamera ? pitch : pitch+.13+.08*phase+.09*arc;
       const a=Math.cos(x),b=Math.sin(x),c=Math.cos(y),d=Math.sin(y);
       const extra=showCovers ? 13*phase : 0;
       const k=Math.min(w/(80+32*phase+extra),h/(79+18*phase+extra+16*Math.abs(Math.sin(pitch))));
@@ -253,11 +278,21 @@
     slider.setAttribute('aria-valuetext', spread===0 ? 'Together' : spread===1 ? 'Fully separated' : slider.value+'% spread');
     toggle.textContent=target ? 'Reassemble' : 'Explode';
     groups.forEach((g,i)=>g.button.setAttribute('aria-pressed',String(selected===i)));
+    for (const button of presets.children) {
+      const [x,y]=angles[button.dataset.view];
+      button.setAttribute('aria-pressed',String(fixedCamera && yaw===x && pitch===y));
+    }
     render();
   }
   function turn(dx,dy){
-    if (!dx && !dy) yaw=pitch=0;
-    else { yaw+=dx; pitch=clamp(pitch+dy,-1,1); }
+    if (!dx && !dy) {
+      fixedCamera=false;
+      yaw=pitch=0;
+    } else {
+      const limit=fixedCamera ? Math.PI/2 : 1;
+      yaw+=dx;
+      pitch=clamp(pitch+dy,-limit,limit);
+    }
     refresh();
   }
   function animate(to){
@@ -278,7 +313,7 @@
     frame=0;
     render=null;
     panel.classList.add('unavailable');
-    panel.querySelector('#split-note').textContent='This browser could not display the exploded view. Close this window to continue exploring the assembly.';
+    note.textContent='This browser could not display the exploded view. Close this window to continue exploring the assembly.';
     if (panel.open) panel.querySelector('#split-close').focus();
   }
   function openStudy({currentTarget:opener}){
@@ -287,15 +322,17 @@
     if (panel.classList.contains('unavailable')) return panel.showModal();
     try {
       if (!render) render=prepare();
+      fixedCamera=false;
       yaw=pitch=spread=0;
       selected=-1;
       showLink=document.querySelector('#eeg').checked;
       showCovers=document.querySelector('#covers').getAttribute('aria-pressed')==='true';
       const layers=[showLink?'EEG → hardware signal':'',showCovers?'exterior covers':''].filter(Boolean);
-      panel.querySelector('#split-note').textContent=(layers.length ? 'Proposed '+layers.join(' and ')+'. ' : '')+
+      note.textContent=(layers.length ? 'Proposed '+layers.join(' and ')+'. ' : '')+
         'Spacing is illustrative. Connections and disassembly order are unverified.';
       panel.showModal();
       panel.scrollTop=0;
+      list.parentElement.scrollTop=0;
       animate(1);
     } catch (error) {
       console.warn('Exploded view unavailable:',error);

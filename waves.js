@@ -4,8 +4,10 @@
   const video = hero.querySelector('#loop');
   const button = hero.querySelector('.wave-switch');
   const motion = matchMedia('(prefers-reduced-motion: reduce)');
-  let inView = true;
-  let userPaused = false;
+  let inView = !('IntersectionObserver' in window);
+  const connection = navigator.connection;
+  let userPaused = Boolean(connection?.saveData || /^(slow-)?2g$/.test(connection?.effectiveType));
+  let canStart = false;
   let failed = false;
   let request = 0;
 
@@ -34,8 +36,12 @@
 
   async function update() {
     if (motion.matches || failed) return showStill();
+    if (!canStart) return;
     const current = ++request;
-    if (userPaused) button.hidden = false;
+    if (userPaused) {
+      setAction(true);
+      button.hidden = false;
+    }
     if (userPaused || document.hidden || !inView || document.querySelector('dialog[open]')) {
       video.pause();
       return;
@@ -73,5 +79,14 @@
       inView = entry.isIntersecting;
       update();
     }).observe(hero);
-  } else update();
+  }
+  // Let the model and the first still paint before requesting decorative media.
+  function start() {
+    canStart = true;
+    update();
+  }
+  requestAnimationFrame(() => {
+    if ('requestIdleCallback' in window) requestIdleCallback(start, {timeout:1200});
+    else requestAnimationFrame(start);
+  });
 })();

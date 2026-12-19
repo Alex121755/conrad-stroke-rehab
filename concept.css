@@ -5,58 +5,111 @@
 .viewer .headband::before { bottom:100%; top:auto }
 .viewer.with-eeg .housing { transform:translate(var(--line-length),15%); }
 .viewer.with-eeg .housing::before { bottom:76% }
-/* Both proposal switches share the same track and the same on/off cues. */
-.link-word { font-weight:inherit; margin-left:-.16em }
-.viewer figcaption { max-width:94%; text-wrap:balance }
-.viewer .tools { gap:9px }
-.viewer .tools label,#covers {
-  display:flex; align-items:center; justify-content:center; gap:8px;
-  height:46px; padding-inline:13px; border-radius:26px;
-  font-size:14px; font-weight:500; color:var(--ink)
+/* The prototype is the unadorned study. Switching layers keeps the camera. */
+.study-modes { display:none }
+.ready .study-modes,.viewer .tools {
+  max-width:100%; align-items:center; padding:4px; border:1px solid #b8cbe2;
+  background:#fffffffa; border-radius:28px; box-shadow:0 5px 18px #183f750c
 }
+.ready .study-modes { order:-2; display:flex; gap:2px; flex:none }
+.study-modes button,.tools button:not(.icon),.tools label {
+  display:flex; align-items:center; min-height:44px; justify-content:center; gap:6px;
+  border-radius:24px; white-space:nowrap; font-size:14px; font-weight:500; line-height:1.2
+}
+.study-modes button { padding:0 17px }
+.study-modes button:hover,.tools button:not(:disabled):hover,.tools label:hover { background:var(--ice); color:var(--accent) }
+.study-modes button[aria-pressed=true] { background:var(--ink); color:white }
+.study-modes [data-version=concept][aria-pressed=true] { background:var(--accent) }
+.study-modes .separate[hidden] { display:none }
+.separate svg { color:var(--accent); width:17px }
+.viewer .tools { flex:none; justify-content:center; padding:4px 8px; flex-wrap:wrap; font-size:14px; font-weight:500 }
+.viewer .view-choices,.angles,.layers { display:flex; align-items:center }
+.view-choices,.layers,.control-set { position:relative }
+.layers { margin:0 6px; padding:0 6px }
+.layers::before,.layers::after { content:""; width:1px; height:22px; background:var(--line); position:absolute; left:0 }
+.layers::after { right:0; left:auto }
+.tools .part-picker { position:relative }
+.tools #parts-button,.tools .angles button,.tools label,.tools #covers { padding:0 9px }
+#parts-button { color:var(--accent) }
+#parts-button svg { width:16px }
+#parts-button[aria-expanded=true],.angles button[aria-pressed=true] { background:#e6f0ff; color:#0643ab; font-weight:600 }
+#parts-menu {
+  position:absolute; z-index:3; bottom:calc(100% + 10px); left:-3px; padding:6px;
+  background:white; border-radius:16px; border:1px solid #b8cbe2; box-shadow:0 10px 25px #19325523;
+}
+#parts-menu button { width:100%; justify-content:start; border-radius:9px; gap:10px; padding:0 12px }
+#parts-menu button span { color:var(--accent); font:500 13px var(--mono); width:3ch; text-align:left }
+#parts-menu button:last-child { border-top:1px solid var(--line) }
+.tools button:focus-visible,.study-modes button:focus-visible { z-index:1; outline-offset:-2px }
+.tools label span,.viewer #covers span { width:30px;height:18px;padding:2px }
+.tools input:checked+span::before,.viewer #covers[aria-pressed=true] span::before { transform:translateX(12px) }
 #covers:disabled { opacity:.6; cursor:default }
-dialog #covers { background:white; border:1px solid #223e6e33 }
-@container (max-width:660px) {
-  .viewer .separate { width:44px; padding:0 }
-  .viewer .separate span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-  .viewer .tools label,#covers { font-size:13px; padding-inline:9px; gap:6px }
-}
-@container (max-width:480px) {
-  .viewer .tools { gap:5px }
+.link-word { font-weight:inherit; margin-left:-.16em }
+.viewer .callout,.viewer .return { min-height:40px }
+.viewer .tools .icon { flex:none }
+#expanded .viewer { padding-top:0 }
+#expanded #expand { position:absolute; top:3px; right:0; background:#ffffffed; border:1px solid var(--line); z-index:2 }
+#expanded .control-set { position:static }
+#expanded #expand:hover { background:var(--ice) }
+#expanded .tools { position:static }
+#expanded .scene { min-height:130px }
+@container (max-width:720px) {
+  .tools #parts-button,.tools .angles button,.tools label,.tools #covers { padding-inline:7px; font-size:13px }
+  .layers { padding:0 3px; margin:0 3px }
   .viewer .tools .link-word { display:none }
-  .viewer .tools label,#covers { font-size:12px; gap:5px; padding-inline:7px }
-  dialog .tools .icon { width:40px }
 }
-@container (max-width:365px) {
-  .viewer .tools label,#covers { padding-inline:5px }
-  .viewer .separate { width:40px }
-  dialog .tools .icon { width:36px }
+@container (max-width:625px) {
+  .viewer .tools { width:min(100%,390px); padding:3px 6px; border-radius:22px; column-gap:4px }
+  .view-choices { flex-basis:100%; justify-content:space-between; border-bottom:1px solid var(--line) }
+  .angles { flex:1; justify-content:space-evenly }
+  .angles button { flex:1 }
+  .tools #parts-button { padding-inline:14px }
+  .viewer .layers { padding:0; margin:0; flex:1; justify-content:space-evenly }
+  .layers::before,.layers::after { display:none }
+  .viewer .tools .icon { width:40px }
+  .viewer .tools .extra { width:36px }
+  .viewer .callout,.viewer .return { font-size:12px; min-height:38px }
 }
-/* The fixed header provides the full-page shortcut. Keep the original control
-   inside the expanded dialog, where the header is inert. */
-.stage .viewer .separate { display:none }
-.stage .viewer .tools {
-  padding:3px 6px; gap:0; border-radius:30px; background:#fffffff7;
-  box-shadow:0 3px 18px #183f7515; border:1px solid #bbcee2
+@container (max-width:488px) {
+  .study-modes button { padding:0 12px; font-size:13px }
+  .viewer .study-modes { padding:3px; gap:0 }
+  #expanded .study-modes { align-self:start; max-width:calc(100% - 48px) }
+  #expanded .study-modes button { padding:0 9px }
+  #expanded .viewer .tools { max-width:100% }
+  .viewer .tools .icon { width:39px }
+  .viewer .layers label,.viewer .layers #covers { font-size:12px; padding-inline:5px; gap:4px }
 }
-.stage .tools label,.stage .control-set { border:none; box-shadow:none; background:none }
-.stage .tools label:hover,#covers:not(:disabled):hover { background:var(--ice) }
-.stage .control-set { position:relative; padding-left:8px; margin-left:7px }
-.stage .control-set::before { position:absolute; content:""; height:24px; left:0; background:var(--line); width:1px }
-@container (max-width:480px) {
-  .stage .viewer .tools { padding:2px 4px }
-  .stage .control-set { padding-left:4px; margin-left:4px }
-  .stage .tools .icon { width:40px }
-  .stage .tools label span,.stage #covers span { width:30px; height:18px; padding:2px }
-  .stage .tools input:checked+span::before,.stage #covers[aria-pressed=true] span::before { transform:translateX(12px) }
+@container (max-width:385px) {
+  .viewer .separate svg { display:none }
+  #expanded .study-modes button { padding-inline:7px; font-size:12px }
+  #expanded .viewer .layers { flex:1 0 100% }
+  #expanded .tools .control-set { width:100%; justify-content:space-around; border-top:1px solid var(--line) }
+  .viewer .tools .icon { width:36px }
+  .viewer .callout { min-height:36px }
 }
-@container (max-width:365px) {
-  .stage .tools .icon { width:34px }
-  .stage .control-set { padding-left:3px; margin-left:3px }
+@container (max-width:325px) {
+  .study-modes button { padding-inline:10px; font-size:12px }
+  .viewer .tools { padding-inline:2px; column-gap:0 }
+  .viewer .tools .icon { width:34px }
+  #expanded .study-modes button { padding-inline:5px }
+  .viewer .layers label,.viewer .layers #covers { padding-inline:4px }
 }
-@container (max-width:315px) {
-  .stage .tools .icon { width:32px }
-  .stage .viewer .tools label,.stage #covers { padding-inline:4px; gap:4px }
+@media(max-height:495px) and (min-width:520px) {
+  #expanded .viewer {
+    display:grid; grid-template-columns:minmax(0,1fr) 232px; grid-template-rows:auto auto 1fr;
+    justify-items:center; padding-inline:8px;
+  }
+  #expanded .study-modes { grid-column:1/-1; align-self:center; margin-right:40px }
+  #expanded figcaption { grid-column:1/-1; margin-bottom:2px }
+  #expanded .scene { height:100%; align-self:stretch; min-height:145px }
+  #expanded .tools { width:232px; padding:3px; border-radius:16px }
+  #expanded .tools .view-choices,#expanded .tools .layers,#expanded .tools .control-set { width:100%; justify-content:space-around; margin:0 }
+  #expanded .tools .layers::before,#expanded .tools .layers::after,#expanded .tools .link-word,#expanded #parts-button svg { display:none }
+  #expanded .tools .icon { width:40px }
+  #expanded .tools #parts-button,#expanded .tools .angles button { font-size:12px; padding-inline:8px }
+  #expanded #parts-menu { bottom:auto; top:0; left:auto; right:calc(100% + 14px); max-height:155px; overflow:auto }
+  #expanded .callout { display:none }
+  #expanded .detail .return { min-height:34px }
 }
 /* Keep the two upper labels apart in a wide, shallow scene. */
 @container (min-aspect-ratio: 5/4) or (max-width: 365px) {
