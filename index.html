@@ -10,6 +10,7 @@
   <script defer src="model.js"></script>
   <link rel="stylesheet" href="concept.css">
   <script defer src="concept.js"></script>
+  <script defer src="study-ui.js"></script>
   <script defer src="viewer.js"></script>
   <script defer src="navigation.js"></script>
   <script defer src="waves.js"></script>
@@ -20,6 +21,7 @@
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
     <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12l9-5m-9 5L3 7"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5-9 5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
     <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/></symbol>
     <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
     <symbol id="mark" viewBox="0 0 52 40">
@@ -43,15 +45,19 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
       </button>
       <nav id="links" aria-label="Main">
-        <a href="#overview" aria-current="location">Overview</a>
+        <a href="#overview" aria-current="page">Home</a>
         <a href="#opportunity">Opportunity</a>
-        <a href="#product">Product</a>
-        <a href="#technology">Technology</a>
-        <a href="#business">Business</a>
+        <a href="#team">Team</a>
+        <a href="technology.html">Technology</a>
+        <a href="product.html">Product</a>
+        <a href="product.html#business">Rental</a>
         <a href="#vision">Vision</a>
-        <a class="team-link" href="#team">Our team <svg aria-hidden="true"><use href="#launch"/></svg></a>
       </nav>
+      <button type="button" class="split-shortcut" aria-haspopup="dialog" aria-controls="exploded" hidden>
+        <svg aria-hidden="true"><use href="#layers"/></svg>Exploded view
+      </button>
     </div>
+    <div class="reading-line" aria-hidden="true"></div>
   </header>
   <main id="main" tabindex="-1">
     <section id="overview" class="hero" aria-labelledby="title">
@@ -64,10 +70,10 @@
         <div class="intro">
           <div class="eyebrow"><span class="beacon"></span>Conrad Challenge <span class="season">2026–27</span></div>
           <h1 id="title">Arm support<br><em>after stroke.</em></h1>
-          <p>We’re exploring how a chair-mounted support could help people practice reaching at home after a stroke.</p>
+          <p>We’re exploring how a chair-mounted support could help people practice reaching for everyday objects at home.</p>
           <div class="actions">
-            <a class="pill primary" data-expand href="#product"><svg aria-hidden="true"><use href="#cube"/></svg><span class="interactive-text">View 3D model</span><span class="static-text">Model notes</span></a>
-            <a class="text-link" href="#opportunity">Explore project <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <a class="pill primary" data-expand href="product.html"><svg aria-hidden="true"><use href="#cube"/></svg><span class="interactive-text">View 3D model</span><span class="static-text">Model notes</span></a>
+            <a class="text-link" href="#opportunity">Why reaching? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
         <button class="wave-switch" hidden aria-controls="loop">
@@ -79,179 +85,46 @@
           <figure id="study" class="viewer" aria-label="Proposed EEG link and exterior covers">
             <div class="scene">
               <img class="fallback" src="concept-study.png" alt="An arrow points from the EEG harness to the arm support. The signal path and pale blue covers are proposed. The actual interface is unconfirmed.">
-              <canvas role="img" aria-label="Early arm support study" aria-describedby="help omissions"></canvas>
-              <button class="callout headband" data-point="15.6,55,4" data-focus="eeg" aria-label="Inspect separate EEG harness">EEG harness</button>
-              <button class="callout housing" data-focus="housing" data-point="-18,51,-18" aria-label="Inspect rear housing"><span><span class="long">Rear </span>housing</span></button>
-              <button class="callout upper" data-focus="upper" data-point="4,32,2" aria-label="Inspect upper-arm brace">Upper arm</button>
-              <button class="callout cuff" data-focus="cuff" data-point="14,9,16" aria-label="Inspect forearm rail">Forearm rail</button>
-              <button class="return" aria-label="Return to assembly view">← Assembly</button>
-            </div>
-            <div class="tools">
-              <button type="button" class="separate" aria-haspopup="dialog" aria-controls="exploded" title="Exploded view" hidden>
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5-9 5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></svg>
-                <span>Exploded view</span>
-              </button>
-              <label title="Show proposed EEG signal path"><input type="checkbox" id="eeg" checked aria-label="EEG link concept"><span aria-hidden="true"></span>EEG<b class="link-word">link</b></label>
-              <button id="covers" type="button" aria-pressed="true" aria-label="Shells and trim concept" title="Show or hide proposed covers and trim">
-                <svg aria-hidden="true" viewBox="0 0 24 24"><path d="m4 7 8-4 8 4v10l-8 4-8-4ZM4 7l8 4 8-4m-8 4v10"/></svg>Shells
-              </button>
-              <div class="control-set">
-                <button class="icon" data-key="ArrowLeft" aria-label="Rotate left" title="Rotate left"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6-6 6 6 6M4 12h12a5 5 0 0 1 5 5"/></svg></button>
-                <button class="icon" data-key="ArrowRight" aria-label="Rotate right" title="Rotate right"><svg class="flip" viewBox="0 0 24 24" aria-hidden="true"><path d="m10 6-6 6 6 6M4 12h12a5 5 0 0 1 5 5"/></svg></button>
-                <button class="icon extra" data-key="-" aria-label="Zoom out" title="Zoom out">−</button>
-                <button class="icon extra" data-key="+" aria-label="Zoom in" title="Zoom in">+</button>
-                <button class="icon" id="reset" aria-label="Reset view" title="Reset view"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
-                <button class="icon" id="expand" aria-label="Expand model"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 9V4h5m6 0h5v5m0 6v5h-5m-6 0H4v-5"/></svg></button>
-              </div>
             </div>
             <figcaption id="omissions"><span class="hint">Drag or use arrow keys to rotate · + / − to zoom · Home to reset<br></span><span class="description">Proposed EEG → hardware signal · Concept covers · Integration unverified</span></figcaption>
-            <span id="help" class="sr">Drag or use arrow keys to turn. Plus and minus zoom. Home resets the view. EEG link shows a proposed signal direction. Shells adds concept covers. Switch both off to see the original assembly.</span>
-            <span role="status" class="sr"></span>
           </figure>
         </div>
       </div>
     </section>
-    <dialog aria-label="Expanded 3D model"></dialog>
-    <dialog id="exploded" aria-labelledby="split-heading" aria-describedby="split-note">
-      <div class="split-header">
-        <h2 id="split-heading">Exploded view</h2>
-        <button class="icon" type="button" autofocus aria-label="Close exploded view" id="split-close">
-          <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M5 5l14 14M5 19 19 5"/></svg>
-        </button>
-      </div>
-      <div class="split-body">
-        <div class="split-stage">
-          <svg class="guides" aria-hidden="true"></svg>
-          <span class="sr" id="split-help">Drag or use the arrow keys to rotate. Home restores the front angle. Adjust the spread or highlight a group below.</span>
-        </div>
-        <div class="split-index">
-          <h3>Highlight a group</h3>
-          <div class="group-list"></div>
-        </div>
-      </div>
-      <div class="split-controls">
-        <button type="button" id="split-toggle">Reassemble</button>
-        <label for="spread">Spread</label>
-        <input id="spread" type="range" min="0" max="100" value="0">
-        <div class="split-orbit">
-          <button type="button" class="icon" aria-label="Rotate study left" data-turn="-1"><svg class="flip" aria-hidden="true"><use href="#arrow"/></svg></button>
-          <button type="button" class="icon" aria-label="Reset viewing angle" data-turn="0"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 10a8 8 0 1 1 1 7M4 4v6h6"/></svg></button>
-          <button type="button" class="icon" aria-label="Rotate study right" data-turn="1"><svg aria-hidden="true"><use href="#arrow"/></svg></button>
-        </div>
-      </div>
-      <p id="split-note">Illustrative spacing only. Attachment points and disassembly order are unconfirmed.</p>
-    </dialog>
     <section id="opportunity" class="wrap chapter">
-      <div class="chapter-tag"><span aria-hidden="true">01</span> Opportunity</div>
       <div class="question">
         <div>
-          <h2>Between therapy visits</h2>
-          <p class="ask">What would make it easier to reach for a cup at home?</p>
-          <dl class="questions">
-            <div><dt>Support</dt><dd>How much of the arm’s weight should the device carry?</dd></div>
-            <div><dt>Timing</dt><dd>When should assistance begin?</dd></div>
-          </dl>
+          <div class="chapter-tag"><span aria-hidden="true">01</span> Opportunity</div>
+          <h2>What does it take to <em>reach for a cup?</em></h2>
+          <p>We’re starting with a familiar movement people could practice at home between therapy visits.</p>
         </div>
-        <img class="cup" src="cup.svg" width="480" height="334" alt="">
+        <div class="cup" aria-hidden="true">
+          <img src="cup.svg" width="480" height="334" alt="">
+        </div>
       </div>
+      <dl class="questions">
+        <div>
+          <dt><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36h30M5 42h38M24 29V6m-9 9 9-9 9 9"/></svg>Support</dt>
+          <dd>How much of the arm’s weight should the device carry?</dd>
+        </div>
+        <div>
+          <dt><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="17"/><path d="M19 3h10M24 3v6m12 5 4-4M24 26l7-8"/></svg>Timing</dt>
+          <dd>When should assistance begin during a reach?</dd>
+        </div>
+      </dl>
       <!-- Photo and chart slots. Replace with a consented image and sourced data when available. -->
       <div class="slots">
         <p><svg aria-hidden="true"><use href="#photo"/></svg><span>Home practice photo <small>Placeholder</small></span></p>
-        <p><svg aria-hidden="true"><use href="#graph"/></svg><span>Data graphic <small>Placeholder · Add a verified measure, sample size and source.</small></span></p>
+        <p><svg aria-hidden="true"><use href="#graph"/></svg><span>Data graphic <small>Placeholder · Verified measure, sample size and source pending</small></span></p>
       </div>
     </section>
-
-    <section id="product" class="product">
-      <div class="wrap chapter">
-        <div class="chapter-tag"><span aria-hidden="true">02</span> Product</div>
-        <div class="product-heading">
-          <h2>Chair-mounted <br>arm support</h2>
-          <p>We’re exploring a passive way to carry part of the arm’s weight. The early assembly below follows front and side photographs and mechanical footage in one pose.</p>
-        </div>
-        <div class="parts">
-          <a href="#study" data-expand data-part="housing" aria-label="Rear housing study">
-            <img src="details/housing.png" width="1080" height="800" alt="Round face of the housing above the upright">
-            <h3>Rear housing <svg class="interactive-text" aria-hidden="true"><use href="#launch"/></svg></h3>
-            <p>The upright and housing sit behind the chair. Only short sections of wiring are visible.</p>
-          </a>
-          <a href="#study" data-expand data-part="upper" aria-label="Upper-arm brace study">
-            <img src="details/upper.png" width="1080" height="800" alt="Diagonal member beside a white brace and dark straps">
-            <h3>Upper-arm brace <svg class="interactive-text" aria-hidden="true"><use href="#launch"/></svg></h3>
-            <p>The diagonal support runs toward the brace. An outer plate is visible at the elbow.</p>
-          </a>
-          <a href="#study" data-expand data-part="cuff" aria-label="Forearm rail study">
-            <img src="details/cuff.png" width="1080" height="800" alt="Forearm rail with a broad dark wrist flap">
-            <h3>Forearm rail <svg class="interactive-text" aria-hidden="true"><use href="#launch"/></svg></h3>
-            <p>A broad flap curves over the wrist end of the rail. The hidden strap path is uncertain.</p>
-          </a>
-        </div>
-        <div class="study-note">
-          <svg aria-hidden="true"><use href="#cube"/></svg>
-          <p>Switch off EEG and Shells to see the original study. The covers, cable guide and rail bumper are proposals. Scale and depth are approximate. Hidden joints and cable routes are omitted. The model cannot establish fit, performance or clinical benefit.</p>
-          <a data-expand class="text-link" href="#study" data-part="assembly"><span class="interactive-text">Inspect assembly</span><span class="static-text">View study</span> <svg aria-hidden="true"><use href="#launch"/></svg></a>
-        </div>
-      </div>
-    </section>
-
-    <section id="technology" class="tech">
-      <div class="wrap chapter">
-        <div class="chapter-tag"><span aria-hidden="true">03</span> Technology</div>
-        <h2>Technical principles</h2>
-        <p>These are design ideas to test. Their effect on recovery is unknown.</p>
-        <div class="principles">
-          <div class="rows">
-            <details open>
-              <summary>Passive support</summary>
-              <p>A spring, alone or paired with a pulley, could offset some arm weight during a reach. The internal mechanism is outside the scope of the model.</p>
-            </details>
-            <details>
-              <summary>Motion sensing</summary>
-              <p>Two proposed motion sensors would compare how the shoulder blade and upper arm move during a reach.</p>
-            </details>
-            <details>
-              <summary>EEG and mechanical support</summary>
-              <p>In the proposed design, electroencephalography (EEG) would record the brain’s electrical activity at five sites. The system would send a signal from that recording to the mechanical support to help the person move their arm. Muscle activity would not trigger the support. The team has yet to demonstrate this connection.</p>
-              <p>Neuromuscular electrical stimulation (NMES) is also under consideration. Its trigger and timing remain unspecified.</p>
-            </details>
-          </div>
-          <div class="harness">
-            <div class="harness-image"><img src="details/eeg.png" width="1080" height="800" alt="Partial model of the open EEG harness with crossing bands and contrasting pads"></div>
-            <div>
-              <h3>Separate EEG study</h3>
-              <p>The harness was filmed separately. Its bands and pads don’t establish electrode positions or channel count. The blue arrow shows a proposed signal from EEG to the mechanical support. The interface and transmission method are unconfirmed.</p>
-              <a class="text-link interactive-text" href="#study" data-expand data-part="eeg">Inspect harness <svg aria-hidden="true"><use href="#launch"/></svg></a>
-            </div>
-          </div>
-        </div>
-        <!-- Two future benefit images. Keep benefit statements conditional until verified. -->
-        <div class="slots">
-          <p><svg aria-hidden="true"><use href="#photo"/></svg><span>How the arm could be supported <small>Image placeholder</small></span></p>
-          <p><svg aria-hidden="true"><use href="#photo"/></svg><span>How assistance could be timed <small>Image placeholder</small></span></p>
-        </div>
-      </div>
-    </section>
-
-    <section id="business" class="wrap chapter">
-      <div class="chapter-tag"><span aria-hidden="true">04</span> Business model</div>
-      <h2>Access through rental</h2>
-      <div class="rental">
-        <div><h3>Intended customers</h3><p>People practicing arm movements after stroke, with support from rehabilitation teams.</p></div>
-        <div><h3>Proposed sales channels</h3><p>Therapist referrals and community rental sites could connect families with the equipment.</p></div>
-        <div><h3>Rental package</h3><p>A rental could include fitting, supplies and follow-up alongside the device.</p></div>
-      </div>
-      <aside class="mock" aria-label="Mock purchase">
-        <div><strong>Mock purchase</strong><small>Layout preview only. No orders or payments.</small></div>
-        <p>Price <strong>To be confirmed</strong></p>
-        <button class="pill" disabled>Rental unavailable</button>
-      </aside>
-    </section>
-
     <section id="team" class="wrap chapter">
-      <div class="chapter-tag"><span aria-hidden="true">05</span> Our team</div>
+      <div class="chapter-tag"><span aria-hidden="true">02</span> Our team</div>
       <div class="team-grid">
         <div><h2>Behind the project</h2>
           <p>We’re a Conrad Challenge team exploring shoulder and arm support for stroke rehabilitation.</p>
-          <p class="pending">Company name, logo and story pending. “Stroke Rehab” is a working title.</p>
+          <p class="pending">“Stroke Rehab” is a working title. Company name and logo pending.</p>
+          <p class="story-slot">Team story <small>Placeholder</small></p>
         </div>
         <div class="people">
           <!-- Replace the two portraits with approved photos and descriptive alt text. -->
@@ -260,7 +133,20 @@
         </div>
       </div>
     </section>
-
+    <nav class="pathways" aria-label="Explore the project">
+      <div class="wrap">
+        <a href="technology.html">
+          <img src="details/eeg.png" width="1080" height="800" alt="" fetchpriority="low">
+          <span><small>03 · Technology</small>How could EEG help?</span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+        <a href="product.html">
+          <img src="details/upper.png" width="1080" height="800" alt="" fetchpriority="low">
+          <span><small>04–05 · Product &amp; rental</small>Explore the assembly</span>
+          <svg aria-hidden="true"><use href="#arrow"/></svg>
+        </a>
+      </div>
+    </nav>
     <section id="vision">
       <div class="wrap chapter">
         <div class="chapter-tag"><span aria-hidden="true">06</span> Future vision</div>

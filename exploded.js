@@ -1,7 +1,7 @@
 // Independent display of the original exterior meshes. No edits to the model,
 // baked transforms, or assumptions about hidden mechanical connections.
 (() => {
-  const opener = document.querySelector('.separate');
+  const openers = document.querySelectorAll('.separate, .split-shortcut');
   if (!document.querySelector('#study.ready')) return;
   const panel = document.querySelector('#exploded');
   const stage = panel.querySelector('.split-stage');
@@ -274,12 +274,17 @@
     tick(time);
   }
   function unavailable(){
-    if (panel.open) panel.close();
-    opener.hidden=true;
-    document.querySelector('#study [role=status]').textContent='Exploded view unavailable. The main study remains on this page.';
+    cancelAnimationFrame(frame);
+    frame=0;
+    render=null;
+    panel.classList.add('unavailable');
+    panel.querySelector('#split-note').textContent='This browser could not display the exploded view. Close this window to continue exploring the assembly.';
+    if (panel.open) panel.querySelector('#split-close').focus();
   }
-  opener.hidden=false;
-  opener.onclick=()=>{
+  function openStudy({currentTarget:opener}){
+    // Keep a visible, dismissible message if a second WebGL context fails.
+    opener.focus({preventScroll:true});
+    if (panel.classList.contains('unavailable')) return panel.showModal();
     try {
       if (!render) render=prepare();
       yaw=pitch=spread=0;
@@ -289,16 +294,19 @@
       const layers=[showLink?'EEG → hardware signal':'',showCovers?'exterior covers':''].filter(Boolean);
       panel.querySelector('#split-note').textContent=(layers.length ? 'Proposed '+layers.join(' and ')+'. ' : '')+
         'Spacing is illustrative. Connections and disassembly order are unverified.';
-      // Native dialog restoration is synchronous, even on a fast keyboard reopen.
-      opener.focus({preventScroll:true});
       panel.showModal();
       panel.scrollTop=0;
       animate(1);
     } catch (error) {
       console.warn('Exploded view unavailable:',error);
       unavailable();
+      if (!panel.open) panel.showModal();
     }
-  };
+  }
+  openers.forEach(button=>{
+    button.hidden=false;
+    button.addEventListener('click',openStudy);
+  });
   panel.querySelector('#split-close').onclick=()=>panel.close();
   panel.onclose=()=>{
     if (panel.open) return;

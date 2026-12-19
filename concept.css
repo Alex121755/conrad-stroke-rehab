@@ -5,53 +5,74 @@
 .viewer .headband::before { bottom:100%; top:auto }
 .viewer.with-eeg .housing { transform:translate(var(--line-length),15%); }
 .viewer.with-eeg .housing::before { bottom:76% }
-#covers {
-  display:flex; align-items:center; justify-content:center; gap:6px;
-  height:46px; padding-inline:15px; border:1px solid #899caf;
-  border-radius:28px; background:white; color:var(--ink);
-  font-size:14px; font-weight:500;
-}
-#covers svg { width:17px; height:17px }
-#covers[aria-pressed=true] { color:#1249bd; background:#edf5ff; border-color:#2f6ad5 }
-#covers[aria-pressed=true] svg { fill:#bddcfe }
-#covers:hover { box-shadow:0 0 0 1px var(--accent) }
-#covers:disabled { opacity:.6; cursor:default }
+/* Both proposal switches share the same track and the same on/off cues. */
 .link-word { font-weight:inherit; margin-left:-.16em }
-.viewer .tools { gap:7px }
-.viewer .tools label { gap:9px }
 .viewer figcaption { max-width:94%; text-wrap:balance }
+.viewer .tools { gap:9px }
+.viewer .tools label,#covers {
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  height:46px; padding-inline:13px; border-radius:26px;
+  font-size:14px; font-weight:500; color:var(--ink)
+}
+#covers:disabled { opacity:.6; cursor:default }
+dialog #covers { background:white; border:1px solid #223e6e33 }
 @container (max-width:660px) {
   .viewer .separate { width:44px; padding:0 }
   .viewer .separate span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-  .viewer .tools label { font-size:13px; padding-inline:10px; gap:6px }
-  #covers { font-size:13px; padding-inline:10px }
-  .viewer .tools .icon { width:37px }
+  .viewer .tools label,#covers { font-size:13px; padding-inline:9px; gap:6px }
 }
 @container (max-width:480px) {
   .viewer .tools { gap:5px }
-  .viewer .tools .icon { width:32px }
-  .viewer .tools .link-word, #covers svg { display:none }
-  .viewer #covers { font-size:12px; padding-inline:10px }
-  .viewer #covers[aria-pressed=true] { background:var(--accent); color:white }
-  .viewer .tools label { font-size:12px; gap:5px; padding-inline:8px }
+  .viewer .tools .link-word { display:none }
+  .viewer .tools label,#covers { font-size:12px; gap:5px; padding-inline:7px }
+  dialog .tools .icon { width:40px }
 }
 @container (max-width:365px) {
-  .stage .viewer .tools { gap:4px }
-  .stage .viewer .tools .icon { width:28px }
-  .stage .viewer .tools label { gap:4px; padding-inline:6px }
-  .viewer #covers { padding-inline:7px }
-  .viewer .separate { width:37px }
+  .viewer .tools label,#covers { padding-inline:5px }
+  .viewer .separate { width:40px }
+  dialog .tools .icon { width:36px }
 }
-@container (max-width:335px) {
-  .stage .viewer .tools label { font-size:11px; padding-inline:4px }
-  .stage .viewer .tools .icon { width:26px }
-  .stage .viewer .separate { width:34px }
+/* The fixed header provides the full-page shortcut. Keep the original control
+   inside the expanded dialog, where the header is inert. */
+.stage .viewer .separate { display:none }
+.stage .viewer .tools {
+  padding:3px 6px; gap:0; border-radius:30px; background:#fffffff7;
+  box-shadow:0 3px 18px #183f7515; border:1px solid #bbcee2
+}
+.stage .tools label,.stage .control-set { border:none; box-shadow:none; background:none }
+.stage .tools label:hover,#covers:not(:disabled):hover { background:var(--ice) }
+.stage .control-set { position:relative; padding-left:8px; margin-left:7px }
+.stage .control-set::before { position:absolute; content:""; height:24px; left:0; background:var(--line); width:1px }
+@container (max-width:480px) {
+  .stage .viewer .tools { padding:2px 4px }
+  .stage .control-set { padding-left:4px; margin-left:4px }
+  .stage .tools .icon { width:40px }
+  .stage .tools label span,.stage #covers span { width:30px; height:18px; padding:2px }
+  .stage .tools input:checked+span::before,.stage #covers[aria-pressed=true] span::before { transform:translateX(12px) }
+}
+@container (max-width:365px) {
+  .stage .tools .icon { width:34px }
+  .stage .control-set { padding-left:3px; margin-left:3px }
+}
+@container (max-width:315px) {
+  .stage .tools .icon { width:32px }
+  .stage .viewer .tools label,.stage #covers { padding-inline:4px; gap:4px }
 }
 /* Keep the two upper labels apart in a wide, shallow scene. */
 @container (min-aspect-ratio: 5/4) or (max-width: 365px) {
   .viewer.with-eeg .housing { transform:translate(-50%,var(--line-length)) }
   .viewer.with-eeg .housing::before {
     bottom:100%; left:50%; right:auto; width:1px; height:var(--line-length)
+  }
+}
+/* Use the free space beside the housing instead of covering the upright. */
+@container (min-width:610px) and (min-aspect-ratio: 1/1) {
+  .stage .viewer.with-eeg .housing {
+    --line-length:10.5cqw;
+    transform:translate(calc(-100% - var(--line-length)), -115%);
+  }
+  .stage .viewer.with-eeg .housing::before {
+    width:3cqw; height:1px; left:100%; right:auto; bottom:50%;
   }
 }
 @container (min-aspect-ratio: 8/5) {

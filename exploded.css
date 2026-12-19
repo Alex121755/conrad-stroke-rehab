@@ -8,22 +8,6 @@
 .viewer .separate:hover { background:var(--accent) }
 .viewer .separate svg { width:19px; color:#91e1ff }
 .viewer .tools { flex-wrap:wrap; justify-content:center }
-@media (min-width:781px) and (max-width:1170px), (max-width:555px) {
-  .stage .viewer .separate { width:44px; padding:0 }
-  .stage .viewer .separate span { position:absolute; width:1px; height:1px; overflow:hidden; clip-path:inset(50%) }
-  .stage .viewer .tools { gap:6px }
-  .stage .viewer .tools .icon { width:34px }
-  .stage .tools label { font-size:12px; padding:0 9px; gap:6px }
-}
-@media (max-width:350px) {
-  .stage .viewer .tools .icon { width:29px }
-  .stage .viewer .separate { width:37px }
-  .stage .viewer .tools { gap:4px }
-  .stage .tools label { padding:0 5px; gap:4px }
-  .stage .tools label span { width:28px; height:16px; padding:2px }
-  .stage .tools label span::before { width:12px; height:12px }
-  .stage .tools input:checked+span::before { transform:translateX(12px) }
-}
 #exploded {
   --ink:#edf7ff; --body:#c0d2e7; --focus:#9ff6ff; --line:#aceaff30;
   --cyan:#84eaff; --pad:clamp(18px,3vw,40px);
@@ -31,6 +15,9 @@
   background:#09192e; padding:0; border:1px solid #4a6b8e; overflow:auto;
 }
 #exploded[open] { display:grid; grid-template-rows:auto minmax(300px,1fr) auto auto }
+#exploded.unavailable[open] { width:min(94vw,500px); height:auto; grid-template-rows:auto auto }
+#exploded.unavailable .split-body,#exploded.unavailable .split-controls { display:none }
+#exploded.unavailable #split-note { padding-block:24px; font-size:16px }
 #exploded::backdrop { background:#041227ce }
 .split-header,.split-controls,.split-orbit { display:flex; align-items:center }
 .split-header { justify-content:space-between; padding:15px var(--pad); border-bottom:1px solid var(--line) }
