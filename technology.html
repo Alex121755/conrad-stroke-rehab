@@ -3,9 +3,11 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="Explore the separate EEG harness study, a proposed signal to the arm support and open questions about assistance.">
-  <title>Technology · Stroke Rehab Project</title>
+  <meta name="description" content="See how the connected EEG system detects movement intent to trigger NMES. Explore spring support, prototype measurements and plans for clinical evaluation.">
+  <title>Technology · Stroke Rehab Project · Conrad Challenge</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chapters.css">
+  <link rel="stylesheet" href="technology.css">
   <link rel="stylesheet" href="exploded.css">
   <script defer src="model.js"></script>
   <link rel="stylesheet" href="concept.css">
@@ -15,7 +17,7 @@
   <script defer src="navigation.js"></script>
   <script defer src="exploded.js"></script>
 </head>
-<body id="top">
+<body id="top" data-page="technology">
   <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -44,13 +46,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
       </button>
       <nav id="links" aria-label="Main">
-        <a href="index.html">Home</a>
-        <a href="index.html#opportunity">Opportunity</a>
-        <a href="index.html#team">Team</a>
+        <a href="index.html">Background</a>
+        <a href="team.html">Team</a>
         <a href="#technology" aria-current="page">Technology</a>
         <a href="product.html">Product</a>
-        <a href="product.html#business">Rental</a>
-        <a href="index.html#vision">Vision</a>
+        <a href="business.html">Business</a>
+        <a href="vision.html">Vision</a>
       </nav>
       <button type="button" class="split-shortcut" aria-haspopup="dialog" aria-controls="exploded" hidden>
         <svg aria-hidden="true"><use href="#layers"/></svg>Exploded view
@@ -64,87 +65,180 @@
       <div class="wrap chapter">
         <div class="chapter-tag"><span aria-hidden="true">03</span> Technology</div>
         <div class="tech-heading">
-          <h1>From EEG to <em>arm support</em></h1>
+          <h1>From EEG to <em>stimulation</em></h1>
           <div>
-            <p>We’re exploring whether the intention to reach could guide mechanical support. The EEG connection has yet to be demonstrated. Its effect on recovery is unknown.</p>
-            <a class="text-link" href="#development">Development &amp; validation <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
+            <p>We connected our EEG system to the mechanical arm support. The software uses brain signals to decide when to stimulate the arm muscles.</p>
+            <a class="text-link" href="#development">Prototype results &amp; next steps <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
           </div>
         </div>
-        <!-- Direction only. This diagram doesn't specify the hardware interface or NMES timing. -->
-        <div class="signal-path" aria-hidden="true">
-          <div><img src="details/eeg.webp" width="1080" height="800" alt=""></div>
-          <div class="flow">
-            <span>Proposed signal</span>
-            <svg viewBox="0 0 480 80" preserveAspectRatio="none">
-              <path d="M0 40H480"/>
-              <path d="M0 40C132 40 135 6 217 16S330 68 402 52Q440 40 480 40"/>
-              <path d="M0 40C132 40 135 74 217 64S330 12 402 28Q440 40 480 40"/>
-            </svg>
+        <!-- The arrows show the software sequence only. Spring support is independent. -->
+        <ol class="intent-flow" role="list" aria-label="How movement intent triggers stimulation">
+          <li>
+            <div class="intent-node harness-node" aria-hidden="true">
+              <img src="details/eeg.webp" width="1080" height="800" alt="">
+            </div>
+            <h2>Record EEG</h2>
+            <p>Electroencephalography (EEG) records the brain’s electrical activity.</p>
+          </li>
+          <li>
+            <div class="intent-node" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <path d="M19 60H38C49 60 50 28 64 28H92M38 60H92M38 60C49 60 50 92 64 92H92"/>
+                <circle cx="18" cy="60" r="6" fill="currentColor"/>
+                <circle cx="96" cy="28" r="7"/><circle cx="96" cy="60" r="7"/><circle cx="96" cy="92" r="7"/>
+              </svg>
+            </div>
+            <h2>Identify intent</h2>
+            <p>Our software uses EEG to distinguish rest, preparation for movement and movement itself.</p>
+          </li>
+          <li>
+            <div class="intent-node" aria-hidden="true">
+              <svg viewBox="0 0 120 120">
+                <path d="M26 36a42 42 0 0 0 0 48M37 44a28 28 0 0 0 0 32M94 36a42 42 0 0 1 0 48M83 44a28 28 0 0 1 0 32"/>
+                <path fill="currentColor" d="M69 22L43 64H59L51 98L78 56H62Z"/>
+              </svg>
+            </div>
+            <h2>Trigger NMES</h2>
+            <p>When the software detects movement intent, it triggers neuromuscular electrical stimulation (NMES) through electrodes on the arm.</p>
+          </li>
+        </ol>
+        <section id="principles" class="principles" aria-labelledby="principles-heading">
+          <div class="principle-visual">
+            <h2 id="principles-heading">Technical <em>principles</em></h2>
+            <figure class="assembly-guide">
+              <div class="guide-drawing">
+                <img src="details/principles.webp" width="1320" height="1020" alt="The connected prototype without its chair. A dashed signal arrow points from the EEG harness to the rear housing above the arm support.">
+                <!-- Leader lines refer to visible surfaces in this specific front view. -->
+                <svg class="guide-lines" viewBox="0 0 660 510" aria-hidden="true">
+                  <path d="M176 100H84L62 122V145"/>
+                  <circle cx="176" cy="100" r="4"/>
+                  <path d="M469 89H559L581 111V135"/>
+                  <circle cx="469" cy="89" r="4"/>
+                  <path d="M350 270H490L512 248H553"/>
+                  <circle cx="350" cy="270" r="4"/>
+                </svg>
+                <a class="guide-part guide-housing" href="product.html#part-housing" data-expand data-part="housing" aria-label="Inspect rear housing"><span><span class="long-name">Rear </span>housing</span><svg aria-hidden="true"><use href="#launch"/></svg></a>
+                <a class="guide-part guide-eeg" href="details/eeg.webp" data-expand data-part="eeg" aria-label="Inspect EEG harness"><span>EEG<span class="long-name"> harness</span></span><svg aria-hidden="true"><use href="#launch"/></svg></a>
+                <a class="guide-part guide-brace" href="product.html#part-upper" data-expand data-part="upper" aria-label="Inspect upper arm brace"><span><span class="long-name">Upper arm</span><span class="short-name">Brace</span></span><svg aria-hidden="true"><use href="#launch"/></svg></a>
+                <div class="support-reading">
+                  <strong>10%–40%</strong>
+                  <span>Arm load reduction</span>
+                </div>
+              </div>
+              <figcaption>
+                <span>Arrow shows signal direction only</span>
+                <a class="text-link" data-expand data-part="prototype" href="index.html#study"><span class="interactive-text">View in 3D</span><span class="static-text">View prototype</span><svg aria-hidden="true"><use href="#launch"/></svg></a>
+              </figcaption>
+            </figure>
           </div>
-          <div><img src="details/housing.webp" width="1080" height="800" alt=""></div>
-        </div>
-        <div class="connection">
-          <div>
-            <h2>Separate EEG study</h2>
-            <p>Electroencephalography (EEG) would record the brain’s electrical activity at five proposed sites. The harness was filmed separately. Its bands and pads don’t establish electrode positions or channel count.</p>
-            <a class="text-link interactive-text" href="index.html#study" data-expand data-part="eeg">Inspect harness <svg aria-hidden="true"><use href="#launch"/></svg></a>
-          </div>
-          <div>
-            <h2>Mechanical support</h2>
-            <p>A signal from the EEG recording would go to the mechanical device to assist arm movement. Muscle activity would not trigger support. How the signal travels and how the device responds remain open questions.</p>
-            <a class="text-link interactive-text" href="index.html#study" data-expand data-part="housing">Inspect rear housing <svg aria-hidden="true"><use href="#launch"/></svg></a>
-          </div>
-        </div>
-        <div class="principles">
-          <h2>Technical principles</h2>
           <div class="rows">
             <details open>
-              <summary>Passive support</summary>
-              <p>A spring, alone or paired with a pulley, could offset some arm weight during a reach. The internal mechanism is outside the scope of the model.</p>
+              <summary>Passive spring support</summary>
+              <p>In our prototype tests, the adjustable springs carried 10%–40% of the arm’s weight. They support the arm throughout the reach, even when stimulation is off. The model shows only the exterior.</p>
+            </details>
+            <details open>
+              <summary><span>Motion tracking <small>Proposed</small></span></summary>
+              <p>Two sensors would track the shoulder blade and upper arm during a reach. A therapist could compare their paths to check whether the person shrugged to lift the arm.</p>
+              <figure class="tracking">
+                <figcaption class="sr">Proposed movement record</figcaption>
+                <div class="tracking-path">
+                  <div class="sensor-pair">
+                    <span>Shoulder blade</span>
+                    <span>Upper arm</span>
+                  </div>
+                  <svg viewBox="0 0 110 60" preserveAspectRatio="none" aria-hidden="true">
+                    <path d="M1 2H21C48 2 38 30 65 30H108M1 58H21C48 58 38 30 65 30M100 23l8 7-8 7"/>
+                  </svg>
+                  <span>3D paths for therapist review</span>
+                </div>
+              </figure>
             </details>
             <details>
-              <summary>Motion sensing</summary>
-              <p>Two proposed motion sensors would compare how the shoulder blade and upper arm move during a reach.</p>
+              <summary><span>EEG recording sites <small>Proposed layout</small></span></summary>
+              <p>The design proposes five recording sites. We filmed the harness separately. Its visible bands and pads don’t establish electrode positions or channel count.</p>
             </details>
             <details>
               <summary>Electrical stimulation</summary>
-              <p>Neuromuscular electrical stimulation (NMES) is under consideration. Its trigger and timing remain unspecified.</p>
+              <p>Movement intent detected from EEG triggers NMES. Muscle activity does not trigger stimulation. In our prototype tests, less than 80 milliseconds elapsed from receiving the EEG signal to the start of stimulation.</p>
             </details>
           </div>
-        </div>
+        </section>
         <!-- Two future benefit images. Keep benefit statements conditional until verified. -->
         <div class="slots">
-          <p><svg aria-hidden="true"><use href="#photo"/></svg><span>How the arm could be supported <small>Image placeholder</small></span></p>
-          <p><svg aria-hidden="true"><use href="#photo"/></svg><span>How a reach could be guided <small>Image placeholder</small></span></p>
+          <p><svg aria-hidden="true"><use href="#photo"/></svg><span>How the springs support the arm <small>Image placeholder</small></span></p>
+          <p><svg aria-hidden="true"><use href="#photo"/></svg><span>How EEG triggers stimulation <small>Image placeholder</small></span></p>
         </div>
       </div>
     </section>
     <section id="development" class="wrap chapter" aria-labelledby="development-title">
       <div class="chapter-tag">Development &amp; validation</div>
-      <h2 id="development-title">What we can <em>show today</em></h2>
+      <h2 id="development-title">What we’ve <em>measured</em></h2>
+      <div class="measurements" id="measurements">
+        <p>Our team measured these results on the prototype. Clinical effects on recovery remain unverified.</p>
+        <!-- Match the percentage graphics to the visible numbers when editing. The response diagram shows only the timing endpoints. -->
+        <dl class="test-plots">
+          <div>
+            <dt>EEG classification accuracy</dt>
+            <dd>
+              <strong>71%</strong>
+              <div class="accuracy-plot" aria-hidden="true">
+                <div class="plot-axis"><i style="width:71%"></i></div>
+                <div class="plot-key"><span>0%</span><span>50%</span><span>100%</span></div>
+              </div>
+              The share of test examples correctly classified as rest, preparation or movement.
+            </dd>
+          </div>
+          <div>
+            <dt>Response time</dt>
+            <dd>
+              <strong><span class="sr">Under 80 milliseconds</span><span aria-hidden="true">&lt;80 ms</span></strong>
+              <div class="time-plot" aria-hidden="true">
+                <div class="plot-axis"></div>
+                <div class="plot-key"><span>EEG received</span><span>NMES starts</span></div>
+              </div>
+              Time from receiving the EEG signal to the start of stimulation.
+            </dd>
+          </div>
+          <div>
+            <dt>Arm load reduction</dt>
+            <dd>
+              <strong>10%–40%</strong>
+              <div class="load-plot" aria-hidden="true">
+                <div class="plot-axis"><i style="--lower:10%;--upper:40%"></i></div>
+                <div class="plot-key"><span>0%</span><span>50%</span><span>100%</span></div>
+              </div>
+              The fraction of the arm’s weight carried by the adjustable spring support.
+            </dd>
+          </div>
+        </dl>
+        <p class="test-data-slot"><svg aria-hidden="true"><use href="#graph"/></svg>Detailed test chart placeholder · Sample size and test conditions pending.</p>
+      </div>
       <div class="milestones">
         <article>
-          <div class="phase">Early prototype</div>
-          <h3>Mechanical assembly</h3>
-          <p>Photos and footage show the chair mount, arm brace and forearm rail. The EEG harness was filmed separately. The images alone cannot establish performance.</p>
-          <a class="text-link" data-expand data-part="assembly" href="product.html">View the assembly <svg aria-hidden="true"><use href="#launch"/></svg></a>
+          <div class="phase">Early assembly</div>
+          <h3>Mechanical prototype</h3>
+          <p>We built the chair-mounted support and filmed the EEG harness separately. The early assembly view shows the support before we connected EEG.</p>
+          <a class="text-link" data-expand data-part="early" href="details/assembly.webp">View early assembly <svg aria-hidden="true"><use href="#launch"/></svg></a>
         </article>
         <article>
-          <div class="phase">Proposed design</div>
-          <h3>EEG link and covers</h3>
-          <p>The dashed arrow illustrates a possible signal direction. The outer covers, cable guide and rail bumper are design proposals. Their fit has yet to be checked.</p>
-          <a class="text-link" data-expand data-part="concept" href="#technology">Inspect the concept <svg aria-hidden="true"><use href="#launch"/></svg></a>
+          <div class="phase">Connected prototype</div>
+          <h3>EEG and stimulation</h3>
+          <p>We revised the software six times and connected EEG to the hardware. The model’s arrow illustrates the signal path. The covers are design proposals.</p>
+          <a class="text-link" data-expand data-part="prototype" href="index.html#study">See the EEG link <svg aria-hidden="true"><use href="#launch"/></svg></a>
         </article>
         <article>
           <div class="phase">Next tests</div>
-          <h3>Weight and response</h3>
-          <p>How much arm weight does the support carry in different positions? Could the device receive an EEG-derived signal and respond as intended? Both questions need testing.</p>
+          <h3>Feasibility study</h3>
+          <p>Subject to approval, we plan to work with rehabilitation professionals and at least ten stroke survivors to assess support, comfort and stability.</p>
         </article>
       </div>
     </section>
-    <div class="next-page">
-      <a href="product.html" class="wrap"><span>Next</span>Product and rental <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-    </div>
+    <nav class="page-turn" aria-label="Chapter navigation">
+      <div class="wrap">
+        <a class="prev" href="team.html"><svg aria-hidden="true"><use href="#arrow"/></svg><span><small>Previous · 02</small>Team</span></a>
+        <a class="next" href="product.html"><span><small>Next · 04</small>Product</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </nav>
   </main>
   <footer class="wrap"><span>Conrad Challenge 2026–27 · Project draft</span><a class="text-link" href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
 </body>

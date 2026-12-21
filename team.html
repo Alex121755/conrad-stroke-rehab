@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <meta name="description" content="Meet the Conrad Challenge team developing an EEG-connected arm support. Explore the early assembly, EEG harness and connected prototype.">
+  <title>Team · Stroke Rehab Project · Conrad Challenge</title>
+  <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chapters.css">
+  <link rel="stylesheet" href="exploded.css">
+  <script defer src="model.js"></script>
+  <link rel="stylesheet" href="concept.css">
+  <script defer src="concept.js"></script>
+  <script defer src="study-ui.js"></script>
+  <script defer src="viewer.js"></script>
+  <script defer src="navigation.js"></script>
+  <script defer src="exploded.js"></script>
+</head>
+<body id="top" data-page="team">
+  <a class="skip" href="#main">Skip to content</a>
+  <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
+    <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
+    <symbol id="cube" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7zm0 20V12l9-5m-9 5L3 7"/></symbol>
+    <symbol id="layers" viewBox="0 0 24 24"><path d="m3 7 9-5 9 5-9 5ZM3 12l9 5 9-5M3 17l9 5 9-5"/></symbol>
+    <symbol id="photo" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2"/><circle cx="9" cy="9" r="1.5"/><path d="m4 18 5-5 3 3 4-5 5 6"/></symbol>
+    <symbol id="person" viewBox="0 0 24 24"><circle cx="12" cy="8" r="4"/><path d="M4 21a8 8 0 0 1 16 0"/></symbol>
+    <symbol id="mark" viewBox="0 0 52 40">
+      <g stroke-width="2.7">
+        <path d="M2 24C11 24 12 4 21 4S32 35 41 35Q47 35 50 22"/>
+        <path d="M2 27C12 27 14 9 23 9S33 30 41 30Q47 30 50 17"/>
+        <path d="M2 30C13 30 16 14 25 14S35 25 41 25Q47 25 50 12"/>
+        <path d="M2 33C15 33 17 19 27 19S37 20 41 20Q47 20 50 7"/>
+      </g>
+    </symbol>
+    <symbol id="graph" viewBox="0 0 24 24"><path d="M3 4v16h18M8 15v-4m5 4V6m5 9V8"/></symbol>
+    <symbol id="launch" viewBox="0 0 24 24"><path d="M6 18 18 6M6 6h12v12"/></symbol>
+  </svg>
+  <header>
+    <div class="wrap bar">
+      <!-- Working title and temporary mark, pending team approval. -->
+      <a class="wordmark" href="index.html" title="Working title and placeholder logo">
+        <svg aria-hidden="true"><use href="#mark"/></svg>Stroke Rehab
+      </a>
+      <button class="menu icon" aria-label="Navigation menu" aria-expanded="false" aria-controls="links" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
+      </button>
+      <nav id="links" aria-label="Main">
+        <a href="index.html">Background</a>
+        <a href="#team" aria-current="page">Team</a>
+        <a href="technology.html">Technology</a>
+        <a href="product.html">Product</a>
+        <a href="business.html">Business</a>
+        <a href="vision.html">Vision</a>
+      </nav>
+      <a class="model-shortcut" data-expand data-part="prototype" href="index.html#study">
+        <svg aria-hidden="true"><use href="#cube"/></svg><span class="interactive-text">View 3D model</span><span class="static-text">View prototype</span>
+      </a>
+    </div>
+    <div class="reading-line" aria-hidden="true"></div>
+  </header>
+  <div data-study-host hidden></div>
+  <main id="main" tabindex="-1">
+    <section id="team" class="team-opening">
+      <div class="wrap chapter">
+        <div class="chapter-tag"><span aria-hidden="true">02</span> Team</div>
+        <div class="team-grid">
+          <div>
+            <h1>Who’s behind <br><em>the prototype?</em></h1>
+            <p>Our Conrad Challenge team is exploring a question about life after stroke. How could someone practice reaching at home when they know where they want to reach but need help lifting their arm?</p>
+            <p class="story-slot">How we got started <small>Team story placeholder</small></p>
+          </div>
+          <div class="people">
+            <!-- Replace each portrait and its caption together after approval. -->
+            <article>
+              <div class="portrait" aria-hidden="true"><svg><use href="#person"/></svg></div>
+              <div>
+                <h2>Member 1</h2>
+                <p>Photo placeholder</p>
+                <p>Name and role pending</p>
+              </div>
+            </article>
+            <article>
+              <div class="portrait" aria-hidden="true"><svg><use href="#person"/></svg></div>
+              <div>
+                <h2>Member 2</h2>
+                <p>Photo placeholder</p>
+                <p>Name and role pending</p>
+              </div>
+            </article>
+          </div>
+        </div>
+        <p class="pending">“Stroke Rehab” is our working title. The team name and logo still need approval.</p>
+      </div>
+    </section>
+    <section class="bench" aria-labelledby="bench-title">
+      <div class="wrap chapter">
+        <div class="bench-heading">
+          <h2 id="bench-title">What we’ve <em>built together</em></h2>
+          <p>We built the arm support, revised the software six times and connected EEG to the device. Explore the parts of that work in our model.</p>
+        </div>
+        <div class="bench-studies">
+          <a data-expand data-part="early" href="details/assembly.webp">
+            <img src="details/assembly.webp" width="1320" height="1080" alt="Chair-mounted mechanical support before EEG integration">
+            <span>Early assembly <svg aria-hidden="true"><use href="#launch"/></svg></span>
+          </a>
+          <a data-expand data-part="eeg" href="details/eeg.webp">
+            <img src="details/eeg.webp" width="1080" height="800" alt="Partial model of the EEG harness from separate footage">
+            <span>EEG harness <svg aria-hidden="true"><use href="#launch"/></svg></span>
+          </a>
+          <a data-expand data-part="prototype" href="index.html#study">
+            <img src="details/connected.webp" width="1320" height="1080" alt="Signal arrow from EEG to the mechanical device">
+            <span>Connected prototype <svg aria-hidden="true"><use href="#launch"/></svg></span>
+          </a>
+        </div>
+        <p class="bench-note">These models show approximate shapes and placement. The arrow indicates signal direction only.</p>
+      </div>
+    </section>
+    <nav class="page-turn" aria-label="Chapter navigation">
+      <div class="wrap">
+        <a class="prev" href="index.html"><svg aria-hidden="true"><use href="#arrow"/></svg><span><small>Previous · 01</small>Background</span></a>
+        <a class="next" href="technology.html"><span><small>Next · 03</small>Technology</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
+      </div>
+    </nav>
+  </main>
+  <footer class="wrap"><span>Conrad Challenge 2026–27 · Project draft</span><a class="text-link" href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
+</body>
+</html>

@@ -17,27 +17,27 @@ const studyGeometry = (() => {
 })();
 
 // Static HTML provides the still and accessible text on the homepage.
-// All three pages share one set of viewer controls, with no fetch or build.
+// All six pages share one set of viewer controls, with no fetch or build.
 (() => {
   const host = document.querySelector('[data-study-host]');
   if (host) {
     host.innerHTML = `
-      <figure id="study" class="viewer" aria-label="Early mechanical assembly">
+      <figure id="study" class="viewer" aria-label="Prototype with EEG connected to the mechanical arm support">
         <div class="scene"></div>
-        <figcaption id="omissions"><span class="description">Early mechanical study · EEG and covers are proposed</span></figcaption>
+        <figcaption id="omissions"><span class="description">EEG connected · Arrow shows signal direction</span></figcaption>
       </figure>`;
   }
   const viewer = document.getElementById('study');
   viewer.insertAdjacentHTML('afterbegin', `
     <div class="study-modes" role="group" aria-label="Model presentation">
-      <button type="button" data-version="prototype" aria-pressed="true">Prototype</button>
-      <button type="button" data-version="concept" aria-pressed="false">Concept</button>
+      <button type="button" data-version="prototype" aria-pressed="true" title="Show the connected prototype without proposed covers">Prototype</button>
+      <button type="button" data-version="concept" aria-pressed="false" title="Show the connected prototype with proposed covers">Concept</button>
       <button type="button" class="separate" aria-label="Exploded view" aria-haspopup="dialog" aria-controls="exploded" hidden>
         <svg aria-hidden="true"><use href="#layers"/></svg>Exploded
       </button>
     </div>`);
   viewer.querySelector('.scene').insertAdjacentHTML('beforeend', `
-    <canvas role="img" aria-label="Early arm support study" aria-describedby="help omissions"></canvas>
+    <canvas role="img" aria-label="Prototype with EEG connected to the mechanical arm support" aria-describedby="help omissions"></canvas>
     <button class="callout headband" data-point="15.6,55,4" data-focus="eeg" aria-label="Inspect separate EEG harness">EEG harness</button>
     <button class="callout housing" data-focus="housing" data-point="-18,51,-18" aria-label="Inspect rear housing"><span><span class="long">Rear </span>housing</span></button>
     <button class="callout upper" data-focus="upper" data-point="4,32,2" aria-label="Inspect upper-arm brace">Upper arm</button>
@@ -63,9 +63,9 @@ const studyGeometry = (() => {
           <button data-angle="top" aria-pressed="false">Top</button>
         </div>
       </div>
-      <div class="layers" role="group" aria-label="Proposed layers">
-      <label title="Show proposed EEG signal path"><input type="checkbox" id="eeg" aria-label="EEG link concept"><span aria-hidden="true"></span>EEG<b class="link-word">link</b></label>
-      <button id="covers" type="button" aria-pressed="false" aria-label="Shells and trim concept" title="Show or hide proposed covers and trim">
+      <div class="layers" role="group" aria-label="Model layers">
+      <label title="Show or hide the EEG harness and signal arrow"><input type="checkbox" id="eeg" checked autocomplete="off" aria-label="EEG link diagram"><span aria-hidden="true"></span>EEG<b class="link-word">link</b></label>
+      <button id="covers" type="button" aria-pressed="false" aria-label="Shells and trim (proposed)" title="Show or hide proposed covers and trim">
         <span aria-hidden="true"></span>Shells
       </button>
       </div>
@@ -79,7 +79,7 @@ const studyGeometry = (() => {
       </div>
     </div>`);
   viewer.insertAdjacentHTML('beforeend', `
-    <span id="help" class="sr">Drag or use arrow keys to turn. Plus and minus zoom. Home resets. Front restores part labels. Parts opens the close-ups at any angle. Concept adds a proposed EEG signal and covers. Prototype removes both.</span>
+    <span id="help" class="sr">Prototype shows EEG connected to the arm support. The dashed arrow indicates signal direction only. Concept adds proposed covers. Hide EEG to inspect the mechanics alone. Drag or use arrow keys to turn. Plus and minus zoom. Home resets the camera. Front restores part labels. Parts opens the close-ups at any angle.</span>
     <span role="status" class="sr"></span>`);
   document.body.insertAdjacentHTML('beforeend', `
     <dialog id="expanded" aria-label="Expanded 3D model"></dialog>

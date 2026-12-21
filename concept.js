@@ -13,7 +13,8 @@ function buildConcept(study) {
   const result=[];
   let group;
   function begin(name, parent, lift) {
-    group={name:'Proposed | '+name, parent,lift,vertices:[],indices:[]};
+    const label=parent===undefined?'Schematic | ':'Proposed | ';
+    group={name:label+name, parent,lift,vertices:[],indices:[]};
     result.push(group);
   }
   function frame(origin,along=X,out=Z) {

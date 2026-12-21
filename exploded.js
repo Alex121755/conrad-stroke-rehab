@@ -1,7 +1,7 @@
 // Independent display of the original exterior meshes. No edits to the model,
 // baked transforms, or assumptions about hidden mechanical connections.
 (() => {
-  const openers = document.querySelectorAll('.separate, .split-shortcut');
+  const openers = document.querySelectorAll('.separate, .split-shortcut, [data-highlight]');
   if (!document.querySelector('#study.ready')) return;
   const panel = document.querySelector('#exploded');
   const stage = panel.querySelector('.split-stage');
@@ -70,7 +70,6 @@
     canvas = document.createElement('canvas');
     canvas.tabIndex = 0;
     canvas.setAttribute('role','img');
-    canvas.setAttribute('aria-label','Mechanical support in eight exterior groups');
     canvas.setAttribute('aria-describedby','split-help split-note');
     const gl = canvas.getContext('webgl2',{alpha:true, antialias:true, preserveDrawingBuffer:true});
     if (!gl) throw Error('Additional 3D view unavailable');
@@ -324,12 +323,15 @@
       if (!render) render=prepare();
       fixedCamera=false;
       yaw=pitch=spread=0;
-      selected=-1;
+      selected=opener.hasAttribute('data-highlight') ? Number(opener.dataset.highlight) : -1;
       showLink=document.querySelector('#eeg').checked;
       showCovers=document.querySelector('#covers').getAttribute('aria-pressed')==='true';
-      const layers=[showLink?'EEG → hardware signal':'',showCovers?'exterior covers':''].filter(Boolean);
-      note.textContent=(layers.length ? 'Proposed '+layers.join(' and ')+'. ' : '')+
-        'Spacing is illustrative. Connections and disassembly order are unverified.';
+      canvas.setAttribute('aria-label',showLink
+        ? 'EEG harness and signal arrow to the arm support in eight exterior groups'
+        : 'Mechanical support in eight exterior groups with the EEG link hidden');
+      note.textContent=(showLink?'EEG connected. The arrow shows signal direction. ':'Early assembly. EEG hidden. ')+
+        (showCovers?'Covers are proposed. ':'')+
+        'Spacing is illustrative. Attachments and disassembly order are unverified.';
       panel.showModal();
       panel.scrollTop=0;
       list.parentElement.scrollTop=0;
@@ -342,6 +344,7 @@
   }
   openers.forEach(button=>{
     button.hidden=false;
+    button.disabled=false;
     button.addEventListener('click',openStudy);
   });
   panel.querySelector('#split-close').onclick=()=>panel.close();

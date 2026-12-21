@@ -1,26 +1,23 @@
 const menu = document.querySelector('.menu');
 const links = document.querySelector('#links');
 const anchors = [...links.querySelectorAll('a')];
-const sections = [...document.querySelectorAll('main > section[id]')];
 const readingLine = document.querySelector('.reading-line');
 const shortcut = document.querySelector('.model-shortcut, .split-shortcut');
 const compact = matchMedia('(max-width:980px)');
 
-// Old one-page links might be shared or bookmarked. Keep them working on
-// file URLs and when the site is served under a GitHub Pages project path.
-if (document.getElementById('overview')) {
-  function followPreviousLink() {
-    const pages = new Map([
-      ['#product', 'product.html'],
-      ['#business', 'product.html#business'],
-      ['#technology', 'technology.html']
-    ]);
-    const target = pages.get(location.hash);
-    if (target) location.replace(target);
-  }
-  followPreviousLink();
-  addEventListener('hashchange', followPreviousLink);
+// Keep bookmarks from the single-page and three-page editions working.
+function followPreviousLink() {
+  const {page} = document.body.dataset;
+  const routes = {
+    index: {'#team':'team.html', '#technology':'technology.html', '#product':'product.html',
+            '#business':'business.html', '#vision':'vision.html'},
+    product: {'#business':'business.html#rental', '#rental-preview-title':'business.html#rental-preview-title'}
+  };
+  const target = routes[page]?.[location.hash];
+  if (target) location.replace(target);
 }
+followPreviousLink();
+addEventListener('hashchange', followPreviousLink);
 
 menu.hidden = false;
 function arrangeHeader() {
@@ -53,23 +50,14 @@ document.addEventListener('focusin', event => {
   if (!event.target.closest('header')) setOpen(false);
 });
 
-function markSection() {
+// Each page has one current chapter, marked directly in its HTML.
+function markProgress() {
   const travel = document.documentElement.scrollHeight - innerHeight;
   const atEnd = scrollY >= travel - 3;
   const progress = travel <= 0 ? 0 : atEnd ? 1 : Math.max(0, scrollY / travel);
   readingLine.style.transform = 'scaleX(' + progress + ')';
-  // Tall windows can fit more than one chapter at the last scroll position.
-  const target = atEnd && sections.find(section => '#' + section.id === location.hash &&
-    section.getBoundingClientRect().top >= 0);
-  const current = target || (travel <= 0 ? sections[0] : atEnd ? sections.at(-1) :
-    sections.filter(section => section.getBoundingClientRect().top <= innerHeight * .35).pop() || sections[0]);
-  for (const link of anchors) {
-    if (link.hash === '#' + (current.id === 'development' ? 'technology' : current.id)) link.setAttribute('aria-current', current === sections[0] ? 'page' : 'location');
-    else link.removeAttribute('aria-current');
-  }
 }
-markSection();
-addEventListener('scroll', markSection, {passive:true});
-addEventListener('resize', markSection);
-addEventListener('hashchange', markSection);
-if ('ResizeObserver' in window) new ResizeObserver(markSection).observe(document.body);
+markProgress();
+addEventListener('scroll', markProgress, {passive:true});
+addEventListener('resize', markProgress);
+if ('ResizeObserver' in window) new ResizeObserver(markProgress).observe(document.body);

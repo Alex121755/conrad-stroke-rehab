@@ -3,9 +3,10 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width,initial-scale=1">
-  <meta name="description" content="A Conrad Challenge project exploring arm support during stroke rehabilitation. Early mechanical study and a separate EEG harness with proposed integration.">
-  <title>Stroke Rehab Project · Conrad Challenge 2026–27</title>
+  <meta name="description" content="Explore a chair-mounted arm support for home practice after stroke. See how movement intent detected from EEG triggers stimulation and what the team measured on the prototype.">
+  <title>Background · Stroke Rehab Project · Conrad Challenge</title>
   <link rel="stylesheet" href="styles.css">
+  <link rel="stylesheet" href="chapters.css">
   <link rel="stylesheet" href="exploded.css">
   <script defer src="model.js"></script>
   <link rel="stylesheet" href="concept.css">
@@ -16,7 +17,7 @@
   <script defer src="waves.js"></script>
   <script defer src="exploded.js"></script>
 </head>
-<body id="top">
+<body id="top" data-page="index">
   <a class="skip" href="#main">Skip to content</a>
   <svg class="symbols" aria-hidden="true" xmlns="http://www.w3.org/2000/svg">
     <symbol id="arrow" viewBox="0 0 24 24"><path d="M4 12h16m-7-7 7 7-7 7"/></symbol>
@@ -45,13 +46,12 @@
         <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M3 7h18M3 17h18"/></svg>
       </button>
       <nav id="links" aria-label="Main">
-        <a href="#overview" aria-current="page">Home</a>
-        <a href="#opportunity">Opportunity</a>
-        <a href="#team">Team</a>
+        <a href="#overview" aria-current="page">Background</a>
+        <a href="team.html">Team</a>
         <a href="technology.html">Technology</a>
         <a href="product.html">Product</a>
-        <a href="product.html#business">Rental</a>
-        <a href="#vision">Vision</a>
+        <a href="business.html">Business</a>
+        <a href="vision.html">Vision</a>
       </nav>
       <a class="model-shortcut" href="product.html" data-expand>
         <svg aria-hidden="true"><use href="#cube"/></svg><span class="interactive-text">View 3D model</span><span class="static-text">Model notes</span>
@@ -70,7 +70,7 @@
         <div class="intro">
           <div class="eyebrow"><span class="beacon"></span>Conrad Challenge <span class="season">2026–27</span></div>
           <h1 id="title">Every reach<br>begins with<br><em>intention.</em></h1>
-          <p>We’re exploring a chair-mounted arm support for people practicing everyday movements at home after a stroke.</p>
+          <p>Our arm support uses brain signals to detect the intention to move and trigger muscle stimulation. We’re designing it for home practice after stroke.</p>
           <div class="actions">
             <a class="pill primary" href="technology.html">How it works <svg aria-hidden="true"><use href="#arrow"/></svg></a>
             <a class="text-link" href="#opportunity">Why reaching? <svg class="down" aria-hidden="true"><use href="#arrow"/></svg></a>
@@ -82,11 +82,11 @@
         </button>
         <div class="stage">
           <div class="orbit" aria-hidden="true"></div>
-          <figure id="study" class="viewer" aria-label="Early mechanical assembly">
+          <figure id="study" class="viewer" aria-label="Prototype with EEG connected to the mechanical arm support">
             <div class="scene">
-              <img class="fallback" src="details/assembly.webp" width="1320" height="1080" alt="Early mechanical prototype study showing a rear housing, upper-arm brace and forearm rail on a chair.">
+              <img class="fallback" src="details/connected.webp" width="1320" height="1080" alt="A dashed blue arrow leads from the EEG harness to the rear housing of the chair-mounted arm support.">
             </div>
-            <figcaption id="omissions"><span class="description">Early mechanical study · EEG and covers are proposed</span></figcaption>
+            <figcaption id="omissions"><span class="description">EEG connected · Arrow shows signal direction</span></figcaption>
           </figure>
         </div>
       </div>
@@ -94,69 +94,38 @@
     <section id="opportunity" class="wrap chapter">
       <div class="question">
         <div>
-          <div class="chapter-tag"><span aria-hidden="true">01</span> Opportunity</div>
+          <div class="chapter-tag"><span aria-hidden="true">01</span> Background</div>
           <h2>What does it take to <em>reach for a cup?</em></h2>
-          <p>Before your hand gets to the cup, you have to lift your arm and keep it up as you reach. Could a support carry some of that weight during practice at home?</p>
-          <a href="product.html" class="text-link question-link">See the early assembly <svg aria-hidden="true"><use href="#arrow"/></svg></a>
+          <p>Imagine practicing at home after a stroke. You can see the cup and want to pick it up, but lifting your arm is difficult. You might raise your shoulder to reach it.</p>
+          <p>A count of successful reaches would miss that shrug. That’s why we’re exploring how to support the arm and give a therapist a clearer picture of each attempt.</p>
+          <a href="product.html" class="text-link question-link">See the connected prototype <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
         <div class="cup" aria-hidden="true">
           <img src="cup.svg" width="480" height="334" alt="">
         </div>
       </div>
-      <dl class="questions">
-        <div>
-          <dt><svg viewBox="0 0 48 48" aria-hidden="true"><path d="M9 36h30M5 42h38M24 29V6m-9 9 9-9 9 9"/></svg>Support</dt>
-          <dd>How much weight could the support take off the arm?</dd>
+      <div class="prototype-results">
+        <div class="results-heading">
+          <h3>Prototype results</h3>
+          <a href="technology.html#measurements" class="text-link">What we measured <svg aria-hidden="true"><use href="#arrow"/></svg></a>
         </div>
-        <div>
-          <dt><svg viewBox="0 0 48 48" aria-hidden="true"><circle cx="24" cy="26" r="17"/><path d="M19 3h10M24 3v6m12 5 4-4M24 26l7-8"/></svg>Timing</dt>
-          <dd>How could assistance follow the person’s intention to reach?</dd>
-        </div>
-      </dl>
-      <!-- Photo and chart slots. Replace with a consented image and sourced data when available. -->
-      <div class="slots">
+        <dl>
+          <div><dt>EEG classification accuracy</dt><dd>71%</dd></div>
+          <div><dt>EEG to stimulation onset</dt><dd><span class="sr">Under 80 milliseconds</span><span aria-hidden="true">&lt;80 <span class="unit">ms</span></span></dd></div>
+          <div><dt>Reduction in arm load</dt><dd>10%–40%</dd></div>
+        </dl>
+        <p>Our team measured these results on the prototype. Clinical benefits have not been verified.</p>
+      </div>
+      <!-- Add the approved home-practice photo here. -->
+      <div class="slots home-slot">
         <p><svg aria-hidden="true"><use href="#photo"/></svg><span>Home practice photo <small>Placeholder</small></span></p>
-        <p><svg aria-hidden="true"><use href="#graph"/></svg><span>Data graphic <small>Placeholder · Verified measure, sample size and source pending</small></span></p>
       </div>
     </section>
-    <section id="team" class="wrap chapter">
-      <div class="chapter-tag"><span aria-hidden="true">02</span> Our team</div>
-      <div class="team-grid">
-        <div><h2>Behind the project</h2>
-          <p>Our Conrad Challenge team is exploring two questions. How could a chair support the arm during practice? Could a brain signal help guide that support?</p>
-          <p class="pending">“Stroke Rehab” is a working title. Company name and logo pending.</p>
-          <p class="story-slot">Team story <small>Placeholder</small></p>
-        </div>
-        <div class="people">
-          <!-- Replace the two portraits with approved photos and descriptive alt text. -->
-          <article><div class="portrait"><svg aria-hidden="true"><use href="#person"/></svg></div><div><h3>Member 1</h3><p>Photo placeholder</p><p>Name and role pending</p></div></article>
-          <article><div class="portrait"><svg aria-hidden="true"><use href="#person"/></svg></div><div><h3>Member 2</h3><p>Photo placeholder</p><p>Name and role pending</p></div></article>
-        </div>
-      </div>
-    </section>
-    <nav class="pathways" aria-label="Explore the project">
+    <nav class="page-turn" aria-label="Chapter navigation">
       <div class="wrap">
-        <a href="technology.html">
-          <img src="details/eeg.webp" width="1080" height="800" alt="" fetchpriority="low">
-          <span><small>03 · Technology</small>How could EEG help?</span>
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
-        <a href="product.html">
-          <img src="details/upper.webp" width="1080" height="800" alt="" fetchpriority="low">
-          <span><small>04–05 · Product &amp; rental</small>Explore the assembly</span>
-          <svg aria-hidden="true"><use href="#arrow"/></svg>
-        </a>
+        <a class="next" href="team.html"><span><small>Next · 02</small>Team</span><svg aria-hidden="true"><use href="#arrow"/></svg></a>
       </div>
     </nav>
-    <section id="vision">
-      <div class="wrap chapter">
-        <div class="chapter-tag"><span aria-hidden="true">06</span> Future vision</div>
-        <h2>What comes <em>next?</em></h2>
-        <p>We want to measure how much weight the support carries and explore whether EEG can help identify the start of a reach.</p>
-        <a class="text-link progress-link" href="technology.html#development">See our testing plans <svg aria-hidden="true"><use href="#arrow"/></svg></a>
-        <dl><div><dt>Mission</dt><dd>Add team statement</dd></div><div><dt>Vision</dt><dd>Add long-term goal</dd></div><div><dt>Values</dt><dd>Add guiding principles</dd></div></dl>
-      </div>
-    </section>
   </main>
   <footer class="wrap"><span>Conrad Challenge 2026–27 · Project draft</span><a class="text-link" href="#top">Back to top <svg aria-hidden="true"><use href="#arrow"/></svg></a></footer>
 </body>

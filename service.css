@@ -1,0 +1,43 @@
+/* The connecting line follows the buildings' ground level. */
+.service { --scene:clamp(110px,10.5vw,150px); --space:clamp(22px,3.5vw,60px) }
+.service ol {
+  display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:var(--space);
+  margin:clamp(32px,3.5vw,54px) 0 0; padding:0; list-style:none;
+}
+.service li { position:relative }
+.service li svg { display:block; width:var(--scene); height:auto; color:var(--ink); stroke-width:2; margin-bottom:14px }
+.service-wash { fill:#dcecff }
+.service-light { fill:var(--paper); stroke:var(--accent) }
+.service-blue { stroke:var(--accent) }
+.service-ink { stroke:var(--accent); fill:var(--accent) }
+.service p { font-size:16px; line-height:1.55 }
+.service li:not(:last-child)::before,.service li:not(:last-child)::after {
+  content:""; position:absolute; top:calc(var(--scene) * .6); color:var(--accent);
+}
+.service li:not(:last-child)::before {
+  left:calc(var(--scene) * .98); right:calc(10px - var(--space)); border-top:1px dashed;
+}
+.service li:not(:last-child)::after {
+  right:calc(10px - var(--space)); width:7px; height:7px;
+  border-right:2px solid; border-top:2px solid; transform:translateY(-4px) rotate(45deg);
+}
+@media (max-width:1050px) {
+  .service { --space:22px }
+  .service h3 { font-size:19px }
+}
+@media (max-width:860px) {
+  .service { --scene:clamp(80px,22vw,130px); --space:32px }
+  .service ol { grid-template-columns:1fr }
+  .service li { display:grid; grid-template-columns:var(--scene) 1fr; column-gap:clamp(14px,4vw,32px); align-content:start }
+  .service li svg { margin:0; grid-row:span 2 }
+  .service h3 { align-self:end; font-size:clamp(19px,3.7vw,23px) }
+  .service p { margin-top:6px }
+  .service li:not(:last-child)::before {
+    top:calc(var(--scene) * .69); bottom:calc(6px - var(--space)); left:calc(var(--scene) / 2);
+    width:0; border:0; border-left:1px dashed;
+  }
+  .service li:not(:last-child)::after {
+    top:auto; bottom:calc(6px - var(--space)); left:calc(var(--scene) / 2 - 4px);
+    transform:rotate(135deg);
+  }
+}

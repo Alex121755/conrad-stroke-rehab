@@ -1,0 +1,175 @@
+/* Signal processing runs across the page. On a phone the arrows point down. */
+.intent-flow {
+  --node:clamp(136px,13.2vw,185px);
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  margin:clamp(36px,4vw,64px) 0 32px; padding:0; list-style:none;
+}
+.intent-flow li { position:relative; display:flex; flex-direction:column; align-items:center; text-align:center }
+.intent-node {
+  display:grid; place-items:center; position:relative;
+  width:var(--node); height:var(--node); margin:0 auto 32px;
+  border-radius:50%; color:var(--sky); border:1px solid #72b3e694;
+  background:radial-gradient(circle at 50% 35%,#28548a,#143458 72%);
+}
+.intent-node::before {
+  content:""; position:absolute; inset:-9px;
+  border-radius:50%; border:1px dashed #75c3ff75;
+}
+.harness-node { background:radial-gradient(ellipse at 48% 40%,#fefeff 2%,#e1f1ff 54%,#94c2ec) }
+.harness-node img { width:100%; display:block }
+.intent-node svg { width:74%; height:auto; stroke-width:3 }
+.intent-flow li:not(:last-child)::before,.intent-flow li:not(:last-child)::after {
+  content:""; position:absolute; top:calc(var(--node) / 2); color:var(--sky);
+}
+.intent-flow li:not(:last-child)::before {
+  left:calc(50% + var(--node) / 2 + 22px);
+  width:calc(100% - var(--node) - 44px); border-top:2px dotted;
+}
+.intent-flow li:not(:last-child)::after {
+  left:calc(150% - var(--node) / 2 - 30px);
+  height:10px; width:10px; border-top:2px solid; border-right:2px solid;
+  transform:translateY(-4px) rotate(45deg);
+}
+.intent-flow h2 { font-size:clamp(22px,2vw,30px); letter-spacing:-.032em }
+.intent-flow p { font-size:16px; margin-top:12px; line-height:1.55 }
+.intent-flow p { padding-inline:6%; max-width:42ch }
+/* The guide points only to visible surfaces of the reassembled model. */
+.tech .principles { grid-template-columns:minmax(0,.88fr) minmax(0,1fr); gap:6%; margin-top:clamp(32px,3.3vw,56px); padding-block:clamp(28px,3vw,48px) }
+.principle-visual { align-self:start; min-width:0 }
+.principles .principle-visual h2 { font-size:clamp(30px,2.9vw,42px); margin:0 0 18px; letter-spacing:-.04em }
+.assembly-guide { container-type:inline-size }
+.guide-drawing {
+  isolation:isolate; position:relative; border:1px solid #89d6ff42; border-radius:8px;
+  background:radial-gradient(ellipse at 49% 47%,#254d76,#122e50 62%,#0c223c);
+}
+.guide-drawing::before {
+  content:""; position:absolute; inset:0; z-index:-1; border-radius:inherit;
+  background-image:linear-gradient(#75cef615 1px,transparent 1px),linear-gradient(90deg,#75cef615 1px,transparent 1px);
+  background-size:8.33% 10.78%; background-position:center;
+}
+.guide-drawing img { display:block; width:100% }
+.guide-lines { position:absolute; inset:0; width:100%; height:100%; color:#9be5ff; stroke-width:1.4; pointer-events:none }
+.guide-lines circle { fill:var(--sky); stroke:#0e2a47; stroke-width:2 }
+.guide-part { position:absolute; display:flex; align-items:center; gap:4px; min-height:44px; font-size:clamp(13px,2.65cqw,16px); font-weight:500; color:#ebf8ff }
+.guide-part svg { color:var(--sky); width:16px; height:16px }
+.guide-part:is(:hover,:focus-visible),.assembly-guide .text-link:hover { color:white; text-decoration:underline; text-underline-offset:4px }
+.guide-housing { left:4%; top:28% }
+.guide-housing>span::first-letter { text-transform:uppercase }
+.guide-eeg { right:4%; top:26% }
+.guide-brace { right:5%; top:48% }
+.guide-part .short-name { display:none }
+.support-reading { position:absolute; left:5%; bottom:6%; display:grid; gap:4px; font-size:clamp(12px,2.7cqw,16px); color:#d1e1f1 }
+.support-reading strong { color:var(--sky); letter-spacing:-.025em; font-size:clamp(23px,6.3cqw,40px); line-height:1.05; font-weight:550 }
+.assembly-guide figcaption { display:flex; align-items:center; justify-content:space-between; gap:12px; color:var(--body); font-size:14px; line-height:1.4; padding-top:4px }
+.assembly-guide .text-link { gap:6px; color:var(--sky); white-space:nowrap }
+.assembly-guide .text-link svg { width:17px }
+.principles .rows { min-width:0 }
+.principles summary { font-size:clamp(19px,1.52vw,23px); padding-block:18px; font-weight:550 }
+.principles summary small { display:inline-block; margin-left:6px; font:500 11px/1.45 var(--mono); color:var(--sky); text-transform:uppercase; letter-spacing:.055em; vertical-align:middle }
+.principles details p { padding:0 0 20px; max-width:62ch }
+.principles .tracking { max-width:none; background:#88ceff0c; border-left:2px solid var(--sky); padding:16px 22px; margin:0 0 23px }
+.principles .tracking-path { margin-top:0; gap:5% }
+@container (max-width:475px) {
+  .guide-part .long-name { display:none }
+  .guide-part .short-name { display:inline }
+  .guide-part { gap:2px }
+  .guide-brace { right:8% }
+  .assembly-guide figcaption { font-size:13px }
+}
+@container (max-width:335px) {
+  .guide-part { font-size:12px }
+  .guide-part svg { width:13px }
+  .guide-housing { left:2% }
+  .guide-brace { right:4% }
+  .support-reading { width:39% }
+}
+/* Closed disclosures share any remaining height beside the model. */
+@media (min-width:781px) {
+  .principles .rows { display:flex; flex-direction:column }
+  .principles details { flex-shrink:0 }
+  .principles details:not([open]) { flex-grow:1; display:grid; grid-template-rows:1fr 0 }
+}
+@media (min-width:781px) and (min-height:740px) {
+  .principle-visual { position:sticky; top:calc(var(--head) + 22px) }
+}
+@media(max-width:780px) {
+  .tech .principles { grid-template-columns:minmax(0,1fr); gap:12px; padding-bottom:8px }
+  .principle-visual { width:min(100%,530px); margin-inline:auto }
+  .principles summary { padding-block:16px }
+}
+@media(max-width:520px) {
+  .principles .tracking { padding:12px 10px }
+  .principles .tracking-path { gap:8px }
+  .principles summary small { display:block; margin:5px 0 0 }
+}
+
+/* The two percentages use full scales. The timing diagram marks the event endpoints. */
+#measurements { display:block; margin:18px 0 0; border:0 }
+#measurements>p { max-width:70ch }
+.test-plots {
+  display:grid; grid-template-columns:repeat(3,minmax(0,1fr));
+  border-block:1px solid var(--line); padding:28px 0; margin-top:30px;
+}
+#measurements .test-plots>div { display:block; padding:0 clamp(18px,2.9vw,46px); border:0 }
+#measurements .test-plots>div+div { border-left:1px solid var(--line) }
+#measurements .test-plots>div:first-child { padding-left:0 }
+#measurements .test-plots>div:last-child { padding-right:0 }
+#measurements dt {
+  color:var(--ink); letter-spacing:-.025em; white-space:normal;
+  font-size:clamp(18px,1.55vw,22px); font-weight:550; line-height:1.3;
+}
+#measurements dd { font-size:16px }
+#measurements dd strong {
+  display:block; color:var(--accent); margin-top:12px;
+  font-weight:550; font-size:clamp(38px,4vw,60px); line-height:1.1; letter-spacing:-.025em;
+}
+.plot-axis { position:relative; height:10px; background:#d5e3f5; margin-top:22px; color:var(--accent) }
+.plot-axis i { position:absolute; inset:0 auto 0 0; background:currentColor }
+.load-plot i { left:var(--lower); right:calc(100% - var(--upper)) }
+.load-plot i::before,.load-plot i::after {
+  content:""; position:absolute; width:3px; height:20px; top:-5px; background:var(--ink);
+}
+.load-plot i::before { left:-1.5px }
+.load-plot i::after { right:-1.5px }
+.time-plot .plot-axis { background:linear-gradient(transparent 4px,currentColor 4px 6px,transparent 6px) }
+.time-plot .plot-axis::before,.time-plot .plot-axis::after { content:""; position:absolute; width:12px; height:12px }
+.time-plot .plot-axis::before { top:-1px; left:0; border-radius:50%; background:currentColor }
+.time-plot .plot-axis::after {
+  right:1px; top:-2px; transform:rotate(45deg); border-top:2px solid; border-right:2px solid;
+}
+.plot-key {
+  display:flex; justify-content:space-between; position:relative;
+  margin:10px 0 18px; font:500 13px/1.4 var(--mono);
+}
+.plot-key span:nth-child(2):not(:last-child) { position:absolute; left:50%; transform:translateX(-50%) }
+#measurements .test-data-slot { display:flex; align-items:baseline; gap:10px; font-size:14px; margin-top:18px }
+.test-data-slot svg { transform:translateY(4px) }
+
+@media(max-width:860px) {
+  .test-plots { display:block; padding:0; margin-top:22px }
+  #measurements .test-plots>div { padding:24px 0 }
+  #measurements .test-plots>div+div { border-left:0; border-top:1px solid var(--line) }
+}
+@media(max-width:780px) {
+  .intent-flow { display:block; --node:clamp(72px,19vw,110px); --gap:clamp(32px,6vw,46px); margin:28px 6px }
+  .intent-flow li {
+    display:grid; grid-template-columns:var(--node) 1fr; column-gap:clamp(18px,5.2vw,32px);
+    justify-items:start; align-items:start; text-align:left;
+  }
+  .intent-flow li+li { margin-top:var(--gap) }
+  .intent-node { grid-row:span 3; margin:6px 0 0 }
+  .intent-node::before { inset:-6px }
+  .intent-flow h2 { font-size:21px; line-height:1.18 }
+  .intent-flow p { padding:0; margin-top:6px }
+  .intent-flow li:not(:last-child)::before {
+    left:calc(var(--node) / 2); width:0; top:calc(var(--node) + 20px); bottom:calc(17px - var(--gap));
+    border:0; border-left:2px dotted;
+  }
+  .intent-flow li:not(:last-child)::after {
+    left:calc(var(--node) / 2 - 5px); top:auto; bottom:calc(19px - var(--gap));
+    transform:rotate(135deg);
+  }
+}
+@media(max-width:520px) {
+  .intent-flow p { font-size:15px }
+}

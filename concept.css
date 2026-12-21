@@ -1,11 +1,11 @@
-/* Concept overlays can be removed independently to inspect the reference mesh. */
+/* The EEG diagram and proposed covers can be hidden independently. */
 .viewer { container-type:inline-size }
 .viewer:not(.with-eeg) .headband { display:none }
 .headband { transform:translate(-50%,var(--line-length)); color:var(--accent) }
 .viewer .headband::before { bottom:100%; top:auto }
 .viewer.with-eeg .housing { transform:translate(var(--line-length),15%); }
 .viewer.with-eeg .housing::before { bottom:76% }
-/* The prototype is the unadorned study. Switching layers keeps the camera. */
+/* Both presets show EEG. Switching layers keeps the camera. */
 .study-modes { display:none }
 .ready .study-modes,.viewer .tools {
   max-width:100%; align-items:center; padding:4px; border:1px solid #b8cbe2;
@@ -111,8 +111,8 @@
   #expanded .callout { display:none }
   #expanded .detail .return { min-height:34px }
 }
-/* Keep the two upper labels apart in a wide, shallow scene. */
-@container (min-aspect-ratio: 5/4) or (max-width: 365px) {
+/* Keep the two upper labels apart on phones and in shallow scenes. */
+@container (min-aspect-ratio: 5/4) or (max-width: 445px) {
   .viewer.with-eeg .housing { transform:translate(-50%,var(--line-length)) }
   .viewer.with-eeg .housing::before {
     bottom:100%; left:50%; right:auto; width:1px; height:var(--line-length)
@@ -131,6 +131,6 @@
 @container (min-aspect-ratio: 8/5) {
   .viewer.with-eeg .housing { transform:translate(calc(-100% - 20px),-80%) }
   .viewer.with-eeg .housing::before { bottom:35%; left:100%; width:20px; height:1px }
-  .viewer.with-eeg .headband { transform:translate(20px,-90%) }
-  .viewer.with-eeg .headband::before { left:auto; right:100%; bottom:30%; width:20px; height:1px }
+  .viewer.with-eeg .headband { transform:translate(19cqh,-90%) }
+  .viewer.with-eeg .headband::before { left:auto; right:100%; bottom:30%; width:6cqh; height:1px }
 }

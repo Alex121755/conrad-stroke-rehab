@@ -256,7 +256,7 @@ function buildStudy() {
   }
 
 
-  group('EEG harness | separate study · integration proposed only');
+  group('EEG harness | filmed separately · position illustrative');
   // Open crown segments following the visible rear and lateral bands.
   // No complete cap, inferred electrode map, or leads to the arm.
   const origin=[23,57,-16];

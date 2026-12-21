@@ -8,15 +8,15 @@
   const full=viewer.querySelector('#expand');
   const caption=viewer.querySelector('.description');
   const staticCaption=caption.textContent;
-  const mechanical='Early mechanical study · EEG and covers are proposed';
-  const canvasLabel=canvas.getAttribute('aria-label');
+  const prototypeLabel=canvas.getAttribute('aria-label');
   const dialog=document.getElementById('expanded');
   function fallback(){
     viewer.classList.remove('initial','ready','with-eeg','detail');
-    viewer.setAttribute('aria-label','Early mechanical assembly');
+    viewer.setAttribute('aria-label',prototypeLabel);
     viewer.querySelector('.description').textContent=staticCaption;
-    status.textContent='Static assembly study shown.';
+    status.textContent='Static image of the connected prototype shown.';
     document.body.classList.remove('has-study');
+    document.querySelectorAll('[data-highlight]').forEach(button=>{button.disabled=true});
     canvas.removeAttribute('tabindex');
     if(dialog.open)dialog.close();
     document.querySelectorAll('[data-expand]').forEach(link=>{
@@ -131,7 +131,7 @@
     if(!gl.getProgramParameter(program,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(program));
     gl.useProgram(program);
     gl.enable(gl.DEPTH_TEST);
-    let parts,proposedEEG,signal,shellMeshes;
+    let parts,harness,signal,shellMeshes;
     function uploadPart({vertices,indices}){
       const vao=gl.createVertexArray();
       gl.bindVertexArray(vao);
@@ -148,9 +148,9 @@
     }
     function prepareParts(){
       const {original,proposal}=studyGeometry();
-      proposedEEG=original.length;
-      signal=proposedEEG+1;
-      shellMeshes=proposal.map((item,i)=>({parent:item.parent,index:proposedEEG+i})).filter(item=>item.parent!==undefined);
+      harness=original.length;
+      signal=harness+1;
+      shellMeshes=proposal.map((item,i)=>({parent:item.parent,index:harness+i})).filter(item=>item.parent!==undefined);
       parts=original.concat(proposal).map(uploadPart);
     }
     const uniform=name=>gl.getUniformLocation(program,name);
@@ -186,22 +186,25 @@
     }
     function updateLegend(){
       const separate=mode==='eeg';
+      const assembly=mode==='assembly';
       const showShells=hasCovers()&&!separate;
-      const linked=mode==='assembly'&&toggle.checked;
-      const subject=separate?'Separate EEG harness study':linked?'Proposed EEG to hardware connection':showShells?'Concept covers on the early assembly':'Early mechanical assembly study';
-      caption.textContent=separate?'EEG harness filmed separately · Integration unverified':
-        linked?'Proposed EEG → hardware'+(showShells?' and covers':'')+' · Integration unverified':
-        showShells?'Concept covers · Fit and concealed connections unverified':
-        mode==='assembly'?mechanical:'Early mechanical study · Hidden joints and wiring omitted';
+      const detail={cuff:'Forearm rail',housing:'Rear housing',upper:'Upper arm',eeg:'Separate EEG harness'};
+      const subject=assembly
+        ? (toggle.checked?prototypeLabel:'Early mechanical assembly with EEG hidden')
+        : detail[mode]+' detail';
+      const description=assembly
+        ? (toggle.checked?'EEG connected · Arrow shows signal direction':'Early assembly · EEG hidden')
+        : (separate?'EEG harness filmed separately · Routing not shown':'Mechanical detail · Hidden joints and wiring omitted');
+      caption.textContent=description+(showShells?' · Covers proposed':'');
       shells.disabled=separate;
       versions.forEach(button=>{
-        const concept=toggle.checked||hasCovers();
-        const selected=mode==='assembly' && (button.dataset.version==='concept'?concept:!concept);
+        // The EEG link is part of the prototype. Only covers are speculative.
+        const selected=assembly && (button.dataset.version==='concept'?showShells:toggle.checked&&!showShells);
         button.setAttribute('aria-pressed',String(selected));
       });
-      viewer.setAttribute('aria-label',subject);
-      canvas.setAttribute('aria-label',mode==='assembly'?(linked||showShells?subject:canvasLabel):
-        ({cuff:'Forearm rail',housing:'Rear housing',upper:'Upper arm',eeg:'Separate EEG harness'})[mode]+' detail');
+      const label=subject+(showShells?', with proposed covers of unverified fit':'');
+      viewer.setAttribute('aria-label',label);
+      canvas.setAttribute('aria-label',label);
     }
     reset();
     function draw(){
@@ -262,7 +265,7 @@
           }
         }
         if(mode==='assembly' && toggle.checked){
-          render(proposedEEG);
+          render(harness);
           render(signal);
         }
       }
@@ -338,7 +341,7 @@
       status.textContent=caption.textContent;
     }
     function showVersion(concept){
-      layers(concept,concept);
+      layers(true,concept);
       // Preserve a rotated assembly so the two versions can be compared at the same angle.
       if(mode!=='assembly')reset();
       showLayers(canvas);
@@ -357,7 +360,7 @@
       layers(toggle.checked,!hasCovers());
       showLayers();
     };
-    // Subpage links temporarily open an unadorned close-up or the full concept.
+    // Only the explicit historical view starts with the EEG layer hidden.
     // Restore the exact prior camera and layer combination after the dialog closes.
     const home=viewer.parentElement;
     let opener,prior;
@@ -367,8 +370,8 @@
       opener.focus({preventScroll:true});
       if(target){
         prior={mode,yaw,pitch,zoom,eeg:toggle.checked,covers:hasCovers()};
-        layers(target==='concept'||target==='eeg',target==='concept');
-        reset(target==='concept'?'assembly':target);
+        layers(target!=='early',false);
+        reset(target==='early'||target==='prototype'?'assembly':target);
       }
       dialog.append(viewer);dialog.showModal();
       full.setAttribute('aria-label','Close expanded view');full.focus();draw();
