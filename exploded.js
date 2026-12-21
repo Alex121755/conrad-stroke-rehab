@@ -179,7 +179,7 @@
       stage.append(marker);
       Object.assign(group,{line,marker,button});
     });
-    canvas.onwebglcontextlost = unavailable;
+    canvas.addEventListener('webglcontextlost',unavailable,{once:true});
     canvas.onpointerdown = e => {
       if (e.button!==0) return;
       canvas.setPointerCapture(e.pointerId);

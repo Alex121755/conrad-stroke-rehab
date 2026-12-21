@@ -294,9 +294,27 @@
     };
     viewer.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>change(...keys[b.dataset.key]));
     viewer.querySelector('#reset').onclick=()=>{reset();draw();status.textContent='View reset.'};
+    // Only reveal a view in response to a selection. Use the page's sticky-header
+    // inset and leave both the dialog and an already visible study in place.
+    function revealStudy(target){
+      if(dialog.open)return;
+      const inset=parseFloat(getComputedStyle(document.documentElement).scrollPaddingTop)||0;
+      const fits=viewer.offsetHeight<=innerHeight-inset;
+      const options={block:'nearest',inline:'nearest',behavior:'instant'};
+      if(fits) viewer.scrollIntoView(options);
+      else if(target===menu) menu.scrollIntoView(options);
+      else if(target===canvas){
+        // A short viewport can fit the illustration and its caption but not the toolbar.
+        const modes=viewer.querySelector('.study-modes');
+        if(modes.getBoundingClientRect().top<inset||canvas.getBoundingClientRect().bottom>innerHeight){
+          modes.scrollIntoView({...options,block:'start'});
+        }
+      }
+    }
     function setMenu(open){
       menu.hidden=!open;
       partsButton.setAttribute('aria-expanded',String(open));
+      if(open)revealStudy(menu);
     }
     partsButton.onclick=()=>setMenu(menu.hidden);
     document.addEventListener('click',e=>{if(!picker.contains(e.target))setMenu(false)});
@@ -309,30 +327,35 @@
     function inspect(target){
       setMenu(false);reset(target);draw();
       canvas.focus({preventScroll:true});
+      revealStudy(canvas);
       status.textContent=canvas.getAttribute('aria-label');
     }
     viewer.querySelectorAll('[data-focus],[data-inspect],.return').forEach(button=>{
       button.onclick=()=>inspect(button.dataset.focus||button.dataset.inspect);
     });
+    function showLayers(target){
+      updateLegend();draw();revealStudy(target);
+      status.textContent=caption.textContent;
+    }
     function showVersion(concept){
       layers(concept,concept);
       // Preserve a rotated assembly so the two versions can be compared at the same angle.
       if(mode!=='assembly')reset();
-      updateLegend();draw();status.textContent=caption.textContent;
+      showLayers(canvas);
     }
     versions.forEach(button=>button.onclick=()=>showVersion(button.dataset.version==='concept'));
     angles.forEach(button=>button.onclick=()=>{
       reset();
       [yaw,pitch]=presets[button.dataset.angle];
-      draw();status.textContent=button.textContent+' view of the assembly.';
+      draw();revealStudy();status.textContent=button.textContent+' view of the assembly.';
     });
     toggle.onchange=()=>{
       if(mode!=='assembly')reset();
-      updateLegend();draw();status.textContent=caption.textContent;
+      showLayers();
     };
     shells.onclick=()=>{
       layers(toggle.checked,!hasCovers());
-      updateLegend();draw();status.textContent=caption.textContent;
+      showLayers();
     };
     // Subpage links temporarily open an unadorned close-up or the full concept.
     // Restore the exact prior camera and layer combination after the dialog closes.
