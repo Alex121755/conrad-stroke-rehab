@@ -1,3 +1,28 @@
+/* The trial and the paid term stay separate, including on narrow screens. */
+.market .mock {
+  color:white; background:linear-gradient(125deg,#113767,var(--midnight) 78%);
+  width:min(100%,490px); justify-self:center; margin-inline:auto;
+}
+.mock svg,.mock p strong span { color:var(--sky) }
+.mock p { margin-block:18px; padding-top:18px; color:#d6e8ff; border-color:#9bb9dc80 }
+.mock p strong { color:white; font-size:clamp(50px,5vw,72px); line-height:1.1; margin-top:5px }
+.mock p strong span { font-size:.46em; letter-spacing:-.02em }
+.mock ul {
+  padding:0; margin:0 0 24px; list-style:none;
+  display:grid; grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr)); gap:8px 16px;
+}
+.mock li { display:flex; align-items:baseline; gap:11px }
+.mock li::before {
+  content:""; flex:none; width:9px; height:5px; border:solid var(--sky);
+  border-width:0 0 2px 2px; transform:translateY(-3px) rotate(-45deg);
+}
+.mock button { background:#28496e; color:#dceafa }
+.mock small { color:#ccdff6 }
+@media (max-width:780px) {
+  .market .market-intro { max-width:490px; margin-inline:auto }
+  .market .mock { margin-top:20px }
+}
+
 /* The connecting line follows the buildings' ground level. */
 .service { --scene:clamp(110px,10.5vw,150px); --space:clamp(22px,3.5vw,60px) }
 .service ol {
@@ -11,6 +36,8 @@
 .service-blue { stroke:var(--accent) }
 .service-ink { stroke:var(--accent); fill:var(--accent) }
 .service p { font-size:16px; line-height:1.55 }
+.service p a { color:var(--accent); text-decoration:underline; text-underline-offset:3px }
+.service p a:hover { color:var(--hover) }
 .service li:not(:last-child)::before,.service li:not(:last-child)::after {
   content:""; position:absolute; top:calc(var(--scene) * .6); color:var(--accent);
 }
@@ -40,4 +67,35 @@
     top:auto; bottom:calc(6px - var(--space)); left:calc(var(--scene) / 2 - 4px);
     transform:rotate(135deg);
   }
+}
+
+/* The two bar segments are proportional to the planning amounts in RMB. */
+.rental-plan .access { column-gap:6% }
+.economics { background:var(--ice); border-radius:6px; padding:clamp(22px,2.5vw,38px) }
+.economics figcaption {
+  font:600 12px/1.45 var(--mono); color:var(--accent); text-transform:uppercase; letter-spacing:.07em;
+}
+.economics .total {
+  display:flex; gap:0 12px; align-items:baseline; flex-wrap:wrap; margin-top:10px;
+  font-size:clamp(28px,2.6vw,40px); color:var(--ink); letter-spacing:-.035em; line-height:1.25; font-weight:550;
+}
+.economics .total span { font:400 15px/1.5 var(--sans); letter-spacing:0; color:var(--body) }
+.fee-split {
+  display:grid; grid-template-columns:1600fr 3380fr; gap:3px;
+  margin:23px 0 12px; height:22px; border-radius:3px; overflow:hidden;
+}
+.fee-split::before,.fee-split::after,.economics dt::before { content:""; background:var(--accent) }
+.fee-split::after,.economics dl>div:last-child dt::before { background:var(--ink) }
+.economics dl>div {
+  display:flex; justify-content:space-between; gap:4px 12px; flex-wrap:wrap;
+  padding:12px 0; align-items:baseline; border-bottom:1px solid #c2d3e9;
+}
+.economics dt { display:flex; align-items:baseline; gap:9px }
+.economics dt::before { flex:none; width:10px; height:10px; border-radius:2px }
+.economics dd { font-size:17px; font-weight:550; color:var(--ink); font-variant-numeric:tabular-nums }
+.economics dl+p { margin-top:18px; font-size:15px }
+.stakeholders { padding-block:clamp(48px,5vw,78px); border-top:1px solid var(--line) }
+.stakeholders table { margin-top:clamp(36px,4vw,60px) }
+@media (min-width:781px) and (max-width:1100px) {
+  .rental-plan .access { grid-template-columns:1fr 1fr; column-gap:4% }
 }
