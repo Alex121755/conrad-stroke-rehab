@@ -20,7 +20,7 @@
   .page-turn .prev:is(:hover,:focus-visible) svg { translate:-4px }
 }
 
-/* The profiles are intentionally anonymous until the two portraits are supplied. */
+/* Team portraits and prototype studies */
 .team-opening { background:linear-gradient(136deg,var(--cream) 15%,var(--paper) 53%,#eef7ff) }
 .team-opening .chapter { padding-top:clamp(42px,5vw,82px); padding-bottom:clamp(38px,4vw,64px) }
 .team-grid h1,.market-intro h1 { font-size:clamp(44px,5.3vw,80px); line-height:1; letter-spacing:-.05em }
@@ -28,15 +28,14 @@
 .team-opening .pending { margin-top:32px; padding-top:16px; border-top:1px solid var(--line) }
 .people article { min-width:0 }
 .people h2 { margin:18px 0 7px; font-size:clamp(21px,1.85vw,27px); letter-spacing:-.025em }
-.people .portrait { width:min(90%,195px); height:auto; aspect-ratio:1; position:relative; color:var(--accent);
-  background:radial-gradient(circle at 30% 35%,#fcfefa,#d8ecff 62%,#c2d9fb);
+.people p { font-size:clamp(15px,1.18vw,17px); line-height:1.4; text-wrap:balance }
+.people .portrait { width:min(90%,195px); height:auto; aspect-ratio:1; position:relative; background:#fff;
   border:1px solid #7ca6de; margin:10px 0 24px 8px }
 .portrait::before,.portrait::after { content:""; position:absolute; border-radius:50% }
 .portrait::before { inset:-9px; border:1px dashed #789fd2 }
 .portrait::after { width:8px; height:8px; background:var(--accent); right:9%; top:9% }
-.people article:nth-child(2) .portrait { background:radial-gradient(circle at 64% 32%,#fff,#cfebfa 64%,#b9dafc) }
 .people article:nth-child(2) .portrait::after { top:auto; bottom:9%; left:9% }
-.people .portrait svg { color:#476992; width:40%; height:40%; stroke-width:.85 }
+.portrait img { position:absolute; inset:0; width:100%; height:100%; border-radius:inherit; object-fit:cover; object-position:center top }
 .bench { color:#fff; background:var(--midnight); --focus:var(--sky) }
 .bench .chapter { padding-block:clamp(44px,5vw,78px) }
 .bench-heading { display:flex; align-items:center; justify-content:space-between; gap:6% }
